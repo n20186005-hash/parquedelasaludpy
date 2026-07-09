@@ -16,8 +16,8 @@ export const siteMeta = {
   rating: "4.7",
   reviewCount: "6,404",
   type: "公园",
-  heroImage: "/gallery/parquedelasaludpy-1.jpg",
-  ogImage: "/gallery/parquedelasaludpy-1.jpg",
+  heroImage: "/gallery/parquedelasaludpy-22.jpg",
+  ogImage: "/gallery/parquedelasaludpy-22.jpg",
   galleryImages: Array.from({ length: 22 }, (_, index) => ({
     src: `/gallery/parquedelasaludpy-${index + 1}.jpg`,
     index: index + 1,
@@ -37,10 +37,11 @@ export type PageContent = {
   description: string;
   nav: {
     overview: string;
+    science: string;
+    experience: string;
     gallery: string;
-    reviews: string;
-    transport: string;
-    visit: string;
+    practical: string;
+    faq: string;
     links: string;
   };
   hero: {
@@ -115,6 +116,17 @@ export type PageContent = {
     title: string;
     body: string;
   };
+  science: {
+    title: string;
+    intro: string;
+    modules: Array<{
+      number: string;
+      tag: string;
+      title: string;
+      intro: string;
+      blocks: Array<{ heading: string; text: string }>;
+    }>;
+  };
   links: {
     title: string;
     intro: string;
@@ -143,10 +155,11 @@ export const contentByLocale: Record<Locale, PageContent> = {
       "面向中文、英文、瓜拉尼文与西班牙文访客的 Parque de la Salud 单页科普指南，涵盖地理背景、城市生态、交通方式、现场照片与官方延伸链接。",
     nav: {
       overview: "概览",
+      science: "深度科普",
+      experience: "动线",
       gallery: "照片",
-      reviews: "评价",
-      transport: "交通",
-      visit: "到访建议",
+      practical: "实用信息",
+      faq: "问答",
       links: "官方链接",
     },
     hero: {
@@ -417,6 +430,109 @@ export const contentByLocale: Record<Locale, PageContent> = {
       body:
         "本站以非盈利景点科普为目标，因此页面优先提供位置、环境语境、交通方式、现场照片与官方资料，而不是商业导流、价格刺激或夸张宣传语。",
     },
+    science: {
+      title: "深度科普：跨学科视野下的 Parque de la Salud",
+      intro:
+        "作为独立的非盈利科普站点，我们不满足于表面风光。以下四个模块从植物学、疗愈景观学、微气候水文与语言文化志四个角度，还原这座「亚松森城市绿肺」的真实百科厚度。",
+      modules: [
+        {
+          number: "01",
+          tag: "植物学",
+          title: "植物学与亚松森城市生态学",
+          intro:
+            "Parque de la Salud 不只是「有树有草」的休闲绿地。从城市生态学视角看，它是嵌入亚松森高密度城区的活体样本——一片被认真保留下来的南美大西洋森林（Bosque Atlántico）城市残迹。",
+          blocks: [
+            {
+              heading: "本土植被与物种多样性",
+              text:
+                "园内保留着巴拉圭原生乔木群落，其中就包括被称为 Tajy 的粉红风铃木（Lapacho，巴拉圭国树之一）。在亚热带湿润气候下，这些乔木遵循明显的物候节律——旱季末至春季集中开花，为传粉昆虫提供关键蜜源，并对本地土壤表现出良好适应性。",
+            },
+            {
+              heading: "城市生物廊道",
+              text:
+                "公园与亚松森植物园（Jardín Botánico）等绿地共同构成城市野生动物（鸟类、传粉昆虫与小型哺乳动物）的迁徙走廊与避难所。对一座以水泥街区为主的首都而言，这片连续绿意是生物多样性的「踏脚石」。",
+            },
+            {
+              heading: "本土与外来物种的平衡",
+              text:
+                "作为人工干预的城市公园，其植被管理体系需要主动防范外来入侵物种，维持本土生态群落的健康。园内的生态苗圃（Vivero）专门培育林木、观赏植物与本土药用植物，并沿步道为树木配挂植物学标签，成为公众自然认知的入口。",
+            },
+          ],
+        },
+        {
+          number: "02",
+          tag: "疗愈景观学",
+          title: "疗愈景观学与医疗建筑史",
+          intro:
+            "「健康（Salud）」二字并非装饰。从环境心理学与公共卫生史两条线索，可以读懂这座公园被设计的深层逻辑。",
+          blocks: [
+            {
+              heading: "疗愈花园的设计理念",
+              text:
+                "公园的步道材质、色彩搭配、芳香植物与近旁水景的声音，都参照「环境心理学」原则，用以降低康复期患者与访客的焦虑、心率与血压。这是一种把自然当作「被动医疗」的疗愈景观学（Therapeutic Landscapes）实践。",
+            },
+            {
+              heading: "从「治愈」到「预防」的医学逻辑",
+              text:
+                "公园由巴拉圭社会保险局（IPS）于 2007 年 12 月 14 日落成启用，位于圣多明各街区（Barrio Santo Domingo），紧邻 IPS 中央医院。它象征着公共卫生政策从「疾病治疗」向「预防与身心健康」转向的空间标志。",
+            },
+            {
+              heading: "为康复者而设的纯步行空间",
+              text:
+                "为保障康复期患者、Vida Plena 长者俱乐部成员与散步者的安全与宁静，园区实行严格的「纯步行」管理，禁止自行车驶入；并专设护理站（Puesto de enfermería），由专业人员提供免费的血压、血糖与体重监测，把疾病预防无缝衔接进自然空间。",
+            },
+          ],
+        },
+        {
+          number: "03",
+          tag: "微气候与水文",
+          title: "微气候调节与地质水文",
+          intro:
+            "作为仅次于亚松森植物园的第二大绿地，Parque de la Salud 在城市的气象与水利层面都扮演着「基础设施」角色。",
+          blocks: [
+            {
+              heading: "缓解城市热岛效应",
+              text:
+                "茂密的树冠层通过蒸腾作用（Transpiration）持续带走热量，在周边硬化街区之间形成显著的「冷岛效应」，有效削弱城市热岛（UHI）带来的高温与不适。",
+            },
+            {
+              heading: "城市海绵与雨水径流控制",
+              text:
+                "亚松森夏季多暴雨。公园的透水地表、草坪与深根系植物像海绵一样吸收降水，延缓地表径流，从而减轻周边街区下水道系统的排涝压力——这是一种低成本的「基于自然的解决方案」。",
+            },
+            {
+              heading: "土壤与地质基底",
+              text:
+                "园内保留约 6 公顷原始自然植被（Vegetación natural virgen），被市政府与 IPS 共同确立为自然保护区（Reserva Natural）与城市自然遗产（Patrimonio Natural）。深厚的土壤层与根系网络，正是其生态与水利功能得以发挥的地质基础。",
+            },
+          ],
+        },
+        {
+          number: "04",
+          tag: "语言学",
+          title: "语言学与地方文化志",
+          intro:
+            "在科普植物与动物的同时，引入西班牙语与瓜拉尼语（Avañe'ẽ）的双语词源，能让我们看见原住民对自然更深的理解。",
+          blocks: [
+            {
+              heading: "双语语境下的自然认知",
+              text:
+                "瓜拉尼语中，粉红风铃木被称为 Tajy——这类原住民词汇往往凝结着对物种物候、用途与生态关系的长期观察。双语植物标签不仅是语言保护，也是一种更厚重的自然科普。",
+            },
+            {
+              heading: "前工业时代的土地使用",
+              text:
+                "在 IPS 医疗园区与公园建立之前，这片土地属于亚松森城市扩张边缘的普通地表肌理。理解其从自然基底到制度性绿地（institutional green space）的变迁，是地理志层面不可或缺的一页。",
+            },
+            {
+              heading: "城市绿地的文化意义",
+              text:
+                "当一座公园被命名为「健康公园」，它同时承载着公共卫生、市民日常与在地语言三重叙事。这种跨学科的「地方感」，正是深度科普希望传递的价值。",
+            },
+          ],
+        },
+      ],
+    },
     links: {
       title: "官方延伸链接",
       intro:
@@ -468,10 +584,11 @@ export const contentByLocale: Record<Locale, PageContent> = {
       "A four-language guide to Parque de la Salud with geographic context, urban ecology, transport options, on-site photos, and official reference links.",
     nav: {
       overview: "Overview",
+      science: "Deep science",
+      experience: "Experience",
       gallery: "Photos",
-      reviews: "Reviews",
-      transport: "Getting there",
-      visit: "Plan your visit",
+      practical: "Practical info",
+      faq: "FAQ",
       links: "Official links",
     },
     hero: {
@@ -742,6 +859,109 @@ export const contentByLocale: Record<Locale, PageContent> = {
       body:
         "As a non-profit attraction guide, this site prioritizes location, environmental context, transport, on-site photos, and official references over booking prompts or promotional language.",
     },
+    science: {
+      title: "Deep science: Parque de la Salud across disciplines",
+      intro:
+        "As an independent non-profit guide, we go beyond the surface. The four modules below read the park through botany, therapeutic landscapes, microclimate and cultural geography.",
+      modules: [
+        {
+          number: "01",
+          tag: "Botany",
+          title: "Botany and Asunción's urban ecology",
+          intro:
+            "Parque de la Salud is more than 'trees and grass'. Through urban ecology it reads as a living sample embedded in Asunción's dense fabric — a preserved urban remnant of the South American Atlantic Forest (Bosque Atlántico).",
+          blocks: [
+            {
+              heading: "Native vegetation and species diversity",
+              text:
+                "The park preserves native Paraguayan tree communities, including the Tajy — the pink trumpet tree (Lapacho), among Paraguay's national trees. Under the humid subtropical climate these trees follow clear phenology: a concentrated flowering from late dry season into spring, feeding pollinators and adapting well to local soils.",
+            },
+            {
+              heading: "An urban biological corridor",
+              text:
+                "Together with green spaces such as the Jardín Botánico, the park forms a migration corridor and refuge for urban wildlife — birds, pollinators and small mammals. In a capital of concrete blocks, this continuous green acts as a biodiversity 'stepping stone'.",
+            },
+            {
+              heading: "Balancing native and introduced species",
+              text:
+                "As a managed urban park, its vegetation system must actively prevent invasive species and keep native communities healthy. An on-site nursery (Vivero) propagates trees, ornamentals and native medicinal plants, and botanical labels along the paths are an entry point to public nature literacy.",
+            },
+          ],
+        },
+        {
+          number: "02",
+          tag: "Healing landscapes",
+          title: "Healing landscapes and medical architecture",
+          intro:
+            "The word 'Salud' is not decoration. Two threads — environmental psychology and public-health history — reveal the deeper logic of the park's design.",
+          blocks: [
+            {
+              heading: "Therapeutic garden design",
+              text:
+                "Path materials, colour palettes, aromatic plants and the sound of nearby water are arranged by environmental-psychology principles to lower anxiety, heart rate and blood pressure for recovering patients and visitors. This is therapeutic-landscape practice that treats nature as 'passive medicine'.",
+            },
+            {
+              heading: "From 'cure' to 'prevention'",
+              text:
+                "Inaugurated by Paraguay's social-security institute (IPS) on 14 December 2007 in Barrio Santo Domingo, beside the IPS Central Hospital, the park signals a shift in public health from 'disease treatment' toward 'prevention and wellbeing' made tangible in space.",
+            },
+            {
+              heading: "A car-free space for recovery",
+              text:
+                "To protect recovering patients, members of the Vida Plena senior club and ordinary walkers, the park enforces strict pedestrian-only management — bicycles are banned. A nursing post (Puesto de enfermería) offers free blood-pressure, glucose and weight checks, weaving prevention into the green space.",
+            },
+          ],
+        },
+        {
+          number: "03",
+          tag: "Microclimate",
+          title: "Microclimate and hydrology",
+          intro:
+            "As the second-largest green space after the Jardín Botánico, Parque de la Salud plays an 'infrastructure' role in the city's meteorology and water management.",
+          blocks: [
+            {
+              heading: "Cooling the urban heat island",
+              text:
+                "Dense canopy transpires continuously, carrying heat away and producing a clear 'cold-island' effect amid the hardened surrounding blocks, softening the high temperatures and discomfort of the urban heat island (UHI).",
+            },
+            {
+              heading: "An urban sponge for stormwater",
+              text:
+                "Asunción gets heavy summer storms. Permeable surfaces, lawns and deep-rooted plants absorb rainfall like a sponge, delaying surface runoff and easing pressure on the neighbourhood drainage system — a low-cost nature-based solution.",
+            },
+            {
+              heading: "Soil and geological substrate",
+              text:
+                "About 6 hectares of virgin natural vegetation (Vegetación natural virgen) are protected as a Natural Reserve (Reserva Natural) and urban natural heritage (Patrimonio Natural) by the municipality and IPS. The deep soil layer and root network are the geological basis for its ecological and hydrological function.",
+            },
+          ],
+        },
+        {
+          number: "04",
+          tag: "Linguistics",
+          title: "Linguistics and local cultural geography",
+          intro:
+            "Pairing Spanish with Guaraní (Avañe'ẽ) etymology while explaining plants and animals lets us see the deeper indigenous understanding of nature.",
+          blocks: [
+            {
+              heading: "Nature cognition in two languages",
+              text:
+                "In Guaraní the pink trumpet tree is called Tajy — such indigenous words often condense long observation of a species' phenology, uses and ecology. Bilingual plant labels are both language preservation and a richer form of science communication.",
+            },
+            {
+              heading: "Pre-industrial land use",
+              text:
+                "Before the IPS health campus and the park, this land sat at the expanding edge of Asunción's urban fabric. Tracing its change from natural substrate to institutional green space is an essential page of local geographical history.",
+            },
+            {
+              heading: "The cultural meaning of urban green",
+              text:
+                "When a park is named 'Park of Health', it carries three intertwined narratives — public health, civic life and an indigenous language. This cross-disciplinary 'sense of place' is exactly what deep science communication hopes to convey.",
+            },
+          ],
+        },
+      ],
+    },
     links: {
       title: "Official reference links",
       intro:
@@ -793,10 +1013,11 @@ export const contentByLocale: Record<Locale, PageContent> = {
       "Parque de la Salud rehegua marandu, 4 ñe'ẽme: karaiñe'ẽ, inglés, avañe'ẽ ha español; jahecha tenda, ka'aguy, jeho ha ta'anga.",
     nav: {
       overview: "Marandu",
+      science: "Ciencia",
+      experience: "Jeho",
       gallery: "Ta'anga",
-      reviews: "Jehechauka",
-      transport: "Transporte",
-      visit: "Visita",
+      practical: "Poră",
+      faq: "Porandu",
       links: "Enlace",
     },
     hero: {
@@ -1041,6 +1262,93 @@ export const contentByLocale: Record<Locale, PageContent> = {
       title: "Marandu",
       body: "Ko kuatiañe'ẽ ha'e peteĩ marandu py'aguapy; jahecha tenda, ka'aguy, jeho, ta'anga ha enlace, ndaipóri comercial.",
     },
+    science: {
+      title: "Ciencia: Parque de la Salud varios",
+      intro:
+        "Ñande ha'e pytyvõ; ko'ã 4 módulo oñe'ẽ ka'aguy, salud, microclima ha ñe'ẽ.",
+      modules: [
+        {
+          number: "01",
+          tag: "Ka'aguy",
+          title: "Ka'aguy ha Asunción ecología",
+          intro: "Parque de la Salud ha'e opa'ỹmi ka'aguy; ha'e Bosque Atlántico remanente Asunción-pe.",
+          blocks: [
+            {
+              heading: "Yvyra ha species",
+              text: "Oguereko yvyra Tajy (Lapacho), Paraguay terere; ara pyahu oporãve.",
+            },
+            {
+              heading: "Mymba korredor",
+              text: "Jardín Botánico reheve ojapo ruta guyra ha mymba; Asunción ka'aguy kuáña.",
+            },
+            {
+              heading: "Native ha ambue",
+              text: "Vivero oñeñoty yvyra ha pohã; etiqueta botánica oñe'ẽ.",
+            },
+          ],
+        },
+        {
+          number: "02",
+          tag: "Salud",
+          title: "Salud paisaje ha IPS",
+          intro: "Salud ndoje'éi vai; IPS ha psicología ojapo parque.",
+          blocks: [
+            {
+              heading: "Paisaje pohã",
+              text: "Rape, taça ha yvoty omboyke py'akuaa, kurusu ha presión; naturaleza ha'e pohã.",
+            },
+            {
+              heading: "IPS 2007",
+              text: "IPS ojapo 14 diciembre 2007, Barrio Santo Domingo, Hospital Central yvoty; salud oñe'ẽ prevención.",
+            },
+            {
+              heading: "Péa'ỹ carro",
+              text: "Mburuvicha rape; bicycle ndaipóri. Enfermería omuestra presión, glucosa ha pohó.",
+            },
+          ],
+        },
+        {
+          number: "03",
+          tag: "Microclima",
+          title: "Microclima ha y",
+          intro: "Parque ha'e mokõi tuichavéva Jardín Botánico rire; oipytyvõ clima ha y.",
+          blocks: [
+            {
+              heading: "Haku oĩ",
+              text: "Yvyra tuicha opyso haku; ciudad amidst oĩ 'isla fría'.",
+            },
+            {
+              heading: "Yvy ha y",
+              text: "Asunción ara pyhare ama; yvy permeable ha raíz oipyso y, omboyke drenaje.",
+            },
+            {
+              heading: "Yvy ha reserva",
+              text: "6 hectárea vegetación virgen Reserva Natural ha Patrimonio Natural; IPS ha táva oñangareko.",
+            },
+          ],
+        },
+        {
+          number: "04",
+          tag: "Ñe'ẽ",
+          title: "Ñe'ẽ ha lugar",
+          intro: "Eipuru karaiñe'ẽ ha avañe'ẽ, jahecha naturaleza.",
+          blocks: [
+            {
+              heading: "Mokõi ñe'ẽ",
+              text: "Avañe'ẽme Tajy ha'e Lapacho; ñe'ẽ ohechauka naturaleza.",
+            },
+            {
+              heading: "Yma mboyve",
+              text: "IPS ha parque mboyve, Asunción oñembohasa; geografía.",
+            },
+            {
+              heading: "Ka'aguy kultura",
+              text: "Parque de la Salud oñe'ẽ salud, tavaygua ha ñe'ẽ; ko ha'e ciencia.",
+            },
+          ],
+        },
+      ],
+    },
     links: {
       title: "Enlace oficial",
       intro: "Ko'ã enlace oipytyvõ marandu.",
@@ -1085,10 +1393,11 @@ export const contentByLocale: Record<Locale, PageContent> = {
       "Guía en cuatro idiomas sobre el Parque de la Salud, con contexto geográfico, ecología urbana, transporte, fotos del lugar y enlaces oficiales.",
     nav: {
       overview: "Panorama",
+      science: "Ciencia",
+      experience: "Recorrido",
       gallery: "Fotos",
-      reviews: "Reseñas",
-      transport: "Cómo llegar",
-      visit: "Visita",
+      practical: "Práctico",
+      faq: "Preguntas",
       links: "Enlaces",
     },
     hero: {
@@ -1358,6 +1667,109 @@ export const contentByLocale: Record<Locale, PageContent> = {
       title: "Nota editorial",
       body:
         "Como guía no lucrativa de divulgación, el sitio prioriza la ubicación, el contexto ambiental, las formas de llegar, las fotos del lugar y las referencias oficiales por encima del lenguaje comercial.",
+    },
+    science: {
+      title: "Ciencia profunda: Parque de la Salud en varias disciplinas",
+      intro:
+        "Como guía independiente y no lucrativa, no nos quedamos en la superficie. Los cuatro módulos leen el parque desde la botánica, el paisaje curativo, el microclima y la geografía cultural.",
+      modules: [
+        {
+          number: "01",
+          tag: "Botánica",
+          title: "Botánica y ecología urbana de Asunción",
+          intro:
+            "El Parque de la Salud es más que 'árboles y césped'. Desde la ecología urbana se lee como una muestra viva incrustada en la trama densa de Asunción: un remanente urbano preservado del Bosque Atlántico de América del Sur.",
+          blocks: [
+            {
+              heading: "Vegetación nativa y diversidad de especies",
+              text:
+                "El parque conserva comunidades de árboles nativos del Paraguay, entre ellos el Tajy — el lapacho de flores rosadas, uno de los árboles nacionales del país. Bajo el clima subtropical húmedo estos árboles siguen una fenología clara: floración concentrada del final de la estación seca a la primavera, que alimenta a los polinizadores y se adapta bien a los suelos locales.",
+            },
+            {
+              heading: "Un corredor biológico urbano",
+              text:
+                "Junto con espacios verdes como el Jardín Botánico, el parque forma un corredor de migración y refugio para la fauna urbana — aves, polinizadores y pequeños mamíferos. En una capital de manzanas de concreto, este verde continuo actúa como un 'peldaño' de biodiversidad.",
+            },
+            {
+              heading: "Equilibrio entre especies nativas e introducidas",
+              text:
+                "Como parque urbano gestionado, su sistema vegetal debe prevenir activamente las especies invasoras y mantener sanas las comunidades nativas. Un vivero in situ propaga árboles, ornamentales y plantas medicinales nativas, y las etiquetas botánicas en los senderos son una entrada a la alfabetización natural del público.",
+            },
+          ],
+        },
+        {
+          number: "02",
+          tag: "Paisaje curativo",
+          title: "Paisajes curativos e historia de la arquitectura médica",
+          intro:
+            "La palabra 'Salud' no es decoración. Dos hilos — la psicología ambiental y la historia de la salud pública — revelan la lógica profunda del diseño del parque.",
+          blocks: [
+            {
+              heading: "Diseño de jardines terapéuticos",
+              text:
+                "Los materiales de los senderos, las paletas de color, las plantas aromáticas y el sonido del agua cercana se disponen según principios de psicología ambiental para reducir la ansiedad, la frecuencia cardíaca y la presión arterial de quienes se recuperan y de los visitantes. Es la práctica del 'paisaje terapéutico' que trata a la naturaleza como medicina pasiva.",
+            },
+            {
+              heading: "De 'curar' a 'prevenir'",
+              text:
+                "Inaugurado por el Instituto de Previsión Social (IPS) el 14 de diciembre de 2007 en el Barrio Santo Domingo, junto al Hospital Central del IPS, el parque señala un giro de la salud pública: de 'tratar la enfermedad' hacia 'prevención y bienestar' hecho tangible en el espacio.",
+            },
+            {
+              heading: "Un espacio peatonal para la recuperación",
+              text:
+                "Para proteger a los pacientes en recuperación, a los miembros del club de adultos mayores Vida Plena y a quienes caminan, el parque impone un manejo estrictamente peatonal: se prohíben las bicicletas. Un puesto de enfermería (Puesto de enfermería) ofrece controles gratuitos de presión, glucosa y peso, tejiendo la prevención directamente en el espacio verde.",
+            },
+          ],
+        },
+        {
+          number: "03",
+          tag: "Microclima",
+          title: "Microclima e hidrología",
+          intro:
+            "Como el segundo espacio verde más grande tras el Jardín Botánico, el Parque de la Salud cumple un papel de 'infraestructura' en la meteorología y la gestión del agua de la ciudad.",
+          blocks: [
+            {
+              heading: "Mitigación de la isla de calor urbano",
+              text:
+                "El dosel denso transpira de forma continua, llevándose el calor y produciendo un claro 'efecto isla fría' entre las manzanas endurecidas, suavizando las altas temperaturas y la incomodidad de la isla de calor urbano (UHI).",
+            },
+            {
+              heading: "Una esponja urbana para las lluvias",
+              text:
+                "Asunción recibe fuertes tormentas de verano. Las superficies permeables, el césped y las plantas de raíz profunda absorben la lluvia como una esponja, retrasando la escorrentía y aliviando la presión sobre el sistema de drenaje del barrio: una solución de bajo costo basada en la naturaleza.",
+            },
+            {
+              heading: "Suelo y sustrato geológico",
+              text:
+                "Unas 6 hectáreas de vegetación natural virgen (Vegetación natural virgen) están protegidas como Reserva Natural y patrimonio natural urbano por el municipio y el IPS. La capa profunda de suelo y la red de raíces son la base geológica de su función ecológica e hidrológica.",
+            },
+          ],
+        },
+        {
+          number: "04",
+          tag: "Lingüística",
+          title: "Lingüística y geografía cultural local",
+          intro:
+            "Explicar plantas y animales emparejando el español con la etimología guaraní (Avañe'ẽ) permite ver la comprensión indígena más profunda de la naturaleza.",
+          blocks: [
+            {
+              heading: "Cognición de la naturaleza en dos lenguas",
+              text:
+                "En guaraní el lapacho rosado se llama Tajy: palabras indígenas así suelen condensar observación prolongada de la fenología, los usos y la ecología de una especie. Las etiquetas bilingües son a la vez preservación lingüística y una forma más rica de divulgación científica.",
+            },
+            {
+              heading: "Uso del suelo en la era preindustrial",
+              text:
+                "Antes del recinto de salud del IPS y del parque, esta tierra estaba en el borde en expansión de la trama urbana de Asunción. Seguir su cambio de sustrato natural a espacio verde institucional es una página esencial de la historia geográfica local.",
+            },
+            {
+              heading: "El sentido cultural del verde urbano",
+              text:
+                "Cuando un parque se llama 'Parque de la Salud', porta tres narrativas entrelazadas: salud pública, vida cívica y una lengua originaria. Ese 'sentido del lugar' interdisciplinario es justo lo que la divulgación profunda busca transmitir.",
+            },
+          ],
+        },
+      ],
     },
     links: {
       title: "Enlaces oficiales de referencia",
