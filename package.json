@@ -1,0 +1,21 @@
+{
+  "name": "parquedelasaludpy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/clean-dist.mjs && astro build",
+    "preview": "astro preview",
+    "sync:gallery": "node scripts/optimize-gallery.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "latest",
+    "astro": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.3"
+  }
+}
