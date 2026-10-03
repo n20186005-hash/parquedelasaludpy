@@ -1,8 +1,5 @@
 ---
-import CookieSettingsPanel from "../components/CookieSettingsPanel.astro";
-import LegalPage from "../components/LegalPage.astro";
-import { legalAlternateUrls, legalContentByLocale, legalKeyBySlug, legalPageKeys, legalSlugByKey, localizedLegalPath, type LegalPageKey } from "../data/legal";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { legalKeyBySlug, legalSlugByKey, legalPageKeys } from "../data/legal";
 
 export function getStaticPaths() {
   return legalPageKeys.map((key) => ({ params: { slug: legalSlugByKey[key] } }));
@@ -15,51 +12,23 @@ if (!pageKey) {
   throw new Error(`Unknown legal page slug: ${slug}`);
 }
 
-const locale = "zh";
-const legal = legalContentByLocale[locale];
-const page = legal[pageKey] as (typeof legal)["privacy"];
-const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? `https://parquedelasaludpy.com`;
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: page.title,
-  description: page.description,
-  url: `${siteOrigin}${localizedLegalPath(locale, pageKey as LegalPageKey)}`,
-  inLanguage: "zh-CN",
-};
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://parquedelasaludpy.com";
+const target = `/zh/${legalSlugByKey[pageKey]}/`;
+const targetUrl = `${siteOrigin}${target}`;
 ---
 
-<BaseLayout
-  locale={locale}
-  title={`${page.title} | Parque de la Salud`}
-  description={page.description}
-  canonicalPath={localizedLegalPath(locale, pageKey as LegalPageKey)}
-  alternateUrls={legalAlternateUrls(pageKey as LegalPageKey, siteOrigin)}
-  structuredData={structuredData}
->
-  <LegalPage
-    locale={locale}
-    homeLabel={legal.homeLabel}
-    backLabel={legal.backLabel}
-    title={page.title}
-    updatedLabel={page.updatedLabel}
-    updatedValue={page.updatedValue}
-    intro={page.intro}
-    sections={page.sections}
-  >
-    {
-      pageKey === "cookies" && (
-        <CookieSettingsPanel
-          categories={legal.cookies.categories}
-          consentTitle={legal.cookies.consentTitle}
-          consentBody={legal.cookies.consentBody}
-          note={legal.cookies.note}
-          saveLabel={legal.cookies.saveLabel}
-          rejectLabel={legal.cookies.rejectLabel}
-          savedMessage={legal.cookies.savedMessage}
-          rejectedMessage={legal.cookies.rejectedMessage}
-        />
-      )
-    }
-  </LegalPage>
-</BaseLayout>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={targetUrl} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ targetUrl }}>
+      window.location.replace(targetUrl);
+    </script>
+  </head>
+  <body>
+    <a href={target}>Parque de la Salud</a>
+  </body>
+</html>

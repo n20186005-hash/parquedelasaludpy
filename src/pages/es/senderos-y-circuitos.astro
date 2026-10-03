@@ -1,0 +1,74 @@
+---
+import SubpageLayout from "../../layouts/SubpageLayout.astro";
+
+const title = "Senderos y circuitos del Parque de la Salud | Cuántos km tiene";
+const description =
+  "¿Cuántos kilómetros tiene el Parque de la Salud? Sendero principal (~1,5 km), Sendero de Oro (280 m), Paseo Bicentenario (170 m) y ciclovía (1,4 km) en Asunción.";
+const sections = [
+  {
+    title: "¿Cuántos kilómetros tiene el Parque de la Salud?",
+    intro:
+      "El parque combina varios recorridos. Según la información publicada por el IPS, las longitudes aproximadas de los circuitos son las siguientes. Las áreas y recorridos pueden ajustarse, así que confirme las rutas señalizadas en el lugar.",
+    table: [
+      { label: "Sendero principal", value: "≈ 1,5 km", note: "Recorrido central a pie" },
+      { label: "Sendero de Oro", value: "≈ 280 m", note: "Tramo corto señalizado" },
+      { label: "Paseo Bicentenario", value: "≈ 170 m", note: "Tramo conmemorativo" },
+      { label: "Ciclovía", value: "≈ 1,4 km", note: "Para bicicletas, fuera del sendero peatonal" },
+    ],
+  },
+  {
+    title: "Qué hacer en cada circuito",
+    intro: "El parque está pensado para el paseo tranquilo, la actividad física y la vida familiar.",
+    cards: [
+      { title: "Caminar", body: "El sendero principal de ~1,5 km es llano y accesible, ideal para caminar sin prisa." },
+      { title: "Correr", body: "La ciclovía y los senderos amplios permiten trotar; prefiera las mañanas frescas." },
+      { title: "Familias y niños", body: "Césped central y áreas infantiles para jugar; los niños deben usar zonas vigiladas." },
+      { title: "Descanso", body: "Bancos y sombra a lo largo del recorrido para detenerse y mirar la ciudad." },
+    ],
+  },
+  {
+    title: "Consejos para recorrer el parque",
+    intro: "El parque es estrictamente peatonal en sus senderos: se prohíben las bicicletas dentro del área verde.",
+    paragraphs: [
+      "Vaya por la mañana o al atardecer para evitar el calor fuerte del mediodía.",
+      "Lleve agua e hidrátese; la sombra de los árboles ayuda, pero el sol puede ser intenso.",
+      "Use calzado cómodo: el recorrido es llano y apto para todas las edades.",
+      "El puesto de enfermería ofrece controles gratuitos de presión, glucosa y peso durante el horario del parque.",
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: "¿Cuántos kilómetros tiene el Parque de la Salud?",
+    answer:
+      "El sendero principal mide aproximadamente 1,5 km. Además hay un Sendero de Oro de ~280 m, un Paseo Bicentenario de ~170 m y una ciclovía de ~1,4 km, según la información publicada por el IPS. Las distancias pueden ajustarse.",
+  },
+  {
+    question: "¿Se puede correr en el parque?",
+    answer:
+      "Sí. Los senderos amplios y la ciclovía permiten trotar. Lo ideal es salir temprano, cuando la temperatura es más cómoda.",
+  },
+  {
+    question: "¿El parque es apto para niños?",
+    answer:
+      "Sí. Tiene césped central, áreas infantiles y senderos llanos accesibles. Los niños deben usar las zonas vigiladas y mantenerse hidratados.",
+  },
+  {
+    question: "¿Se pueden usar bicicletas dentro del parque?",
+    answer:
+      "Los senderos del parque son estrictamente peatonales y se prohíben las bicicletas en el área verde. La ciclovía contigua está pensada para el ciclismo.",
+  },
+];
+---
+
+<SubpageLayout
+  title={title}
+  description={description}
+  eyebrow="Recorridos"
+  heroTitle="Senderos y circuitos"
+  heroSummary="¿Cuántos kilómetros tiene el Parque de la Salud? Conozca el sendero principal (~1,5 km), el Sendero de Oro, el Paseo Bicentenario y la ciclovía, y cómo recorrerlos a pie o corriendo."
+  sections={sections}
+  faq={faq}
+  faqTitle="Preguntas sobre los senderos"
+/>

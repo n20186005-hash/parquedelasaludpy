@@ -1,12 +1,34 @@
 ---
-import LandingPage from "../components/LandingPage.astro";
-import { contentByLocale } from "../data/site";
-import BaseLayout from "../layouts/BaseLayout.astro";
-
-const locale = "zh";
-const content = contentByLocale[locale];
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? "https://parquedelasaludpy.com";
+const target = "/es/";
+const targetUrl = `${siteOrigin}${target}`;
+const alternates = [
+  { hreflang: "es", href: `${siteOrigin}/es/` },
+  { hreflang: "en", href: `${siteOrigin}/en/` },
+  { hreflang: "gn", href: `${siteOrigin}/gn/` },
+  { hreflang: "zh-CN", href: `${siteOrigin}/zh/` },
+  { hreflang: "x-default", href: `${siteOrigin}/es/` },
+];
 ---
 
-<BaseLayout locale={locale} title={content.title} description={content.description}>
-  <LandingPage locale={locale} content={content} />
-</BaseLayout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parque de la Salud</title>
+    <link rel="canonical" href={targetUrl} />
+    {
+      alternates.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+      ))
+    }
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ targetUrl }}>
+      window.location.replace(targetUrl);
+    </script>
+  </head>
+  <body>
+    <a href={target}>Parque de la Salud</a>
+  </body>
+</html>

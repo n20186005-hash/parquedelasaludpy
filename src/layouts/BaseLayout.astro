@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { alternateLinks, localizedPath, siteMeta, type Locale } from "../data/site";
+import { alternateLinks, localizedPath, siteMeta, xDefaultPath, type Locale } from "../data/site";
 
 interface Props {
   locale: Locale;
@@ -9,34 +9,53 @@ interface Props {
   canonicalPath?: string;
   alternateUrls?: Array<{ href: string; hreflang: string }>;
   structuredData?: Record<string, unknown> | null;
+  noindex?: boolean;
 }
 
-const { locale, title, description, canonicalPath: customCanonicalPath, alternateUrls, structuredData } = Astro.props;
+const { locale, title, description, canonicalPath: customCanonicalPath, alternateUrls, structuredData, noindex } = Astro.props;
 const canonicalPath = customCanonicalPath ?? localizedPath(locale);
 const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? `https://${siteMeta.domain}`;
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+const xDefaultUrl = `${siteOrigin}${xDefaultPath(canonicalPath)}`;
 const tourismSchema = {
   "@context": "https://schema.org",
-  "@type": "TouristAttraction",
-  name: siteMeta.name,
-  description,
-  url: canonicalUrl,
-  image: `${siteOrigin}${siteMeta.ogImage}`,
-  telephone: siteMeta.phone,
-  sameAs: [siteMeta.mapsUrl],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Doctor Manuel Peña, Augusto Roa Bastos y",
-    addressLocality: "Asunción",
-    addressRegion: "Asunción",
-    addressCountry: "PY",
-    postalCode: "8000",
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: siteMeta.rating,
-    reviewCount: siteMeta.reviewCount.replace(",", ""),
-  },
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": `${siteOrigin}/#attraction`,
+      name: siteMeta.name,
+      description,
+      url: canonicalUrl,
+      image: `${siteOrigin}${siteMeta.ogImage}`,
+      telephone: siteMeta.phone,
+      sameAs: [siteMeta.mapsUrl],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Doctor Manuel Peña, Augusto Roa Bastos y",
+        addressLocality: "Asunción",
+        addressRegion: "Asunción",
+        addressCountry: "PY",
+        postalCode: "8000",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteOrigin}/#website`,
+      name: siteMeta.name,
+      url: `${siteOrigin}/`,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: siteMeta.name,
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ],
 };
 const pageStructuredData = structuredData === undefined ? tourismSchema : structuredData;
 ---
@@ -46,6 +65,7 @@ const pageStructuredData = structuredData === undefined ? tourismSchema : struct
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {noindex && <meta name="robots" content="noindex,follow" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -62,7 +82,7 @@ const pageStructuredData = structuredData === undefined ? tourismSchema : struct
         />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}/`} />
+    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

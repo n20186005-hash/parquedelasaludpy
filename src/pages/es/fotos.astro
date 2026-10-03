@@ -1,0 +1,68 @@
+---
+import SubpageLayout from "../../layouts/SubpageLayout.astro";
+
+const title = "Fotos del Parque de la Salud en Asunción | Senderos y áreas verdes";
+const description =
+  "Galería de fotos del Parque de la Salud del IPS en Asunción: senderos arbolados, césped central, áreas infantiles, jardines y rincones del parque urbano.";
+
+const captions = [
+  "Entrada del Parque de la Salud del IPS en Asunción",
+  "Sendero arbolado del Parque de la Salud",
+  "Césped central del parque urbano de Asunción",
+  "Área infantil del Parque de la Salud",
+  "Bancos a la sombra en el Parque de la Salud",
+  "Árboles nativos del Paraguay en el parque",
+  "Estación de ejercicios al aire libre",
+  "Puesto de enfermería del Parque de la Salud",
+  "Jardines florales del parque urbano",
+  "Skyline urbano de Asunción detrás del parque",
+  "Familia paseando por el Parque de la Salud",
+  "Ciclovía junto al parque",
+  "Espejo de agua y fuente del parque",
+  "Flor de lapacho (Tajy) en el Parque de la Salud",
+  "Sendero al amanecer en Asunción",
+  "Área de descanso bajo los árboles",
+  "Juegos infantiles en el parque",
+  "Árboles en flor durante la primavera",
+  "Mirador urbano desde el parque",
+  "Camino peatonal del Parque de la Salud",
+  "Área verde abierta del parque",
+  "Atardecer en el Parque de la Salud de Asunción",
+];
+
+const gallery = captions.map((caption, index) => ({
+  src: `/gallery/parquedelasaludpy-${index + 1}.jpg`,
+  alt: caption,
+  caption,
+}));
+
+const faq = [
+  {
+    question: "¿Se pueden tomar fotos en el Parque de la Salud?",
+    answer:
+      "Sí, el parque es un espacio público y es habitual tomar fotos de los senderos, el césped, los jardines y el skyline urbano. Respete a otras personas al fotografiar.",
+  },
+  {
+    question: "¿Cuál es la mejor hora para fotografiar el parque?",
+    answer:
+      "El amanecer y el final de la tarde (hora dorada) dan mejor luz y sombras más suaves. El mediodía es fuerte; prefiera la sombra de los árboles.",
+  },
+  {
+    question: "¿Hay fotos del parque en Google Maps?",
+    answer:
+      "Puede ver la ubicación y fotos de referencia en Google Maps. Las imágenes de esta página son una muestra visual antes de la visita.",
+  },
+];
+---
+
+<SubpageLayout
+  title={title}
+  description={description}
+  eyebrow="Galería"
+  heroTitle="Fotos del Parque de la Salud"
+  heroSummary="Una muestra visual del parque urbano del IPS en Asunción: senderos arbolados, césped central, áreas infantiles, jardines y rincones verdes en el centro de la ciudad."
+  sections={[]}
+  gallery={gallery}
+  faq={faq}
+  faqTitle="Sobre las fotos"
+/>

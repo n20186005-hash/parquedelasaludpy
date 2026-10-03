@@ -1,0 +1,102 @@
+---
+import SubpageLayout from "../../layouts/SubpageLayout.astro";
+
+const title = "Horario y acceso del Parque de la Salud en Asunción | Guía de visita";
+const description =
+  "Horario (06:00–21:00), entrada libre, cómo llegar en auto, ómnibus y aplicación, y dónde queda el Parque de la Salud del IPS en Asunción.";
+const sections = [
+  {
+    title: "Horario de apertura",
+    intro:
+      "El Parque de la Salud del IPS abre todos los días. Según la información oficial del Instituto de Previsión Social, el horario habitual es de 06:00 a 21:00.",
+    paragraphs: [
+      "Horario: 06:00–21:00, todos los días.",
+      "Entrada: libre y gratuita, sin costo de acceso.",
+      "Última verificación: octubre de 2026. La información puede ajustarse por obras o eventos; confirme en la entrada antes de la visita.",
+      "Fuente: Instituto de Previsión Social (IPS).",
+    ],
+  },
+  {
+    title: "Dónde queda",
+    intro:
+      "El parque se ubica en el centro de Asunción, junto al recinto de salud del IPS, entre calles del barrio Santo Domingo.",
+    table: [
+      { label: "Dirección", value: "Doctor Manuel Peña, entre Augusto Roa Bastos y Av. España", note: "Asunción 8000, Paraguay" },
+      { label: "Plus Code", value: "PCFC+P4", note: "Centro de Asunción" },
+      { label: "Referencia", value: "Junto al Hospital Central del IPS", note: "Barrio Santo Domingo" },
+    ],
+  },
+  {
+    title: "Cómo llegar",
+    intro:
+      "Por su ubicación céntrica, el parque es accesible en auto, ómnibus urbano o aplicación de transporte.",
+    cards: [
+      {
+        title: "Desde el aeropuerto (ASU)",
+        body: "El Aeropuerto Internacional Silvio Pettirossi está en la zona de Luque del área metropolitana. En auto o aplicación son pocas decenas de minutos hasta el centro de Asunción.",
+      },
+      {
+        title: "En auto",
+        body: "Desde el centro, por calles de la ciudad hasta Doctor Manuel Peña. El parque queda entre manzanas con estacionamiento de bloque alrededor; las plazas son limitadas a las horas pico.",
+      },
+      {
+        title: "Ómnibus urbano",
+        body: "Varias líneas pasan por la zona del Hospital de Clínicas; baje y camine unas cuadras. Consulte las líneas y horarios vigentes en la información local.",
+      },
+      {
+        title: "Taxi y aplicación",
+        body: "Taxis y aplicaciones como Bolt o Uber cubren la ciudad y dejan en la esquina del parque: lo más simple para familias con ancianos o niños.",
+      },
+    ],
+  },
+  {
+    title: "Servicios en el parque",
+    intro: "Equipamiento básico para una visita cómoda.",
+    cards: [
+      { title: "Baños", body: "Sanitarios públicos en el recinto del parque." },
+      { title: "Enfermería", body: "Puesto de enfermería con controles gratuitos de presión, glucosa y peso." },
+      { title: "Áreas de ejercicio", body: "Estaciones al aire libre para actividad física." },
+      { title: "Áreas verdes", body: "Césped, senderos arbolados y bancos a la sombra." },
+    ],
+  },
+];
+
+const faq = [
+  {
+    question: "¿Cuál es el horario del Parque de la Salud?",
+    answer:
+      "El horario habitual es de 06:00 a 21:00 todos los días, según la información oficial del IPS. Verifique en la entrada, ya que puede ajustarse por obras o eventos.",
+  },
+  {
+    question: "¿La entrada tiene costo?",
+    answer:
+      "El acceso es libre y gratuito; no se cobra entrada para ingresar al parque público.",
+  },
+  {
+    question: "¿Dónde queda el Parque de la Salud?",
+    answer:
+      "En el centro de Asunción, en Doctor Manuel Peña, entre Augusto Roa Bastos y Av. España (código postal 8000), junto al Hospital Central del IPS. Plus Code: PCFC+P4.",
+  },
+  {
+    question: "¿Hay estacionamiento?",
+    answer:
+      "El parque está entre manzanas del centro con estacionamiento de bloque alrededor. Las plazas son limitadas en horas pico, así que conviene dejar tiempo para caminar.",
+  },
+  {
+    question: "¿Cómo llego en transporte público?",
+    answer:
+      "Varias líneas de ómnibus urbano pasan por la zona del Hospital de Clínicas; baje y camine unas cuadras. También puede usar taxi o aplicaciones como Bolt y Uber.",
+  },
+];
+---
+
+<SubpageLayout
+  title={title}
+  description={description}
+  eyebrow="Visita práctica"
+  heroTitle="Horario y acceso"
+  heroSummary="Todo lo que necesita antes de venir: horario de 06:00 a 21:00, entrada libre, ubicación en el centro de Asunción y cómo llegar en auto, ómnibus o aplicación."
+  sections={sections}
+  faq={faq}
+  faqTitle="Preguntas frecuentes de acceso"
+/>

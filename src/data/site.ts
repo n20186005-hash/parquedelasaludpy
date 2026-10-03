@@ -112,6 +112,20 @@ export type PageContent = {
     title: string;
     cards: TextCard[];
   };
+  // 首屏决策信息卡（P0：把 horario/ubicación/acceso/km/servicios 前置）
+  quickFacts?: {
+    title: string;
+    items: Array<{ label: string; value: string; note?: string }>;
+    verifiedLabel: string;
+    verifiedValue: string;
+    sourceLabel: string;
+    sourceValue: string;
+  };
+  // 首页强内链到西语子页面（P1）
+  explore?: {
+    title: string;
+    links: Array<{ title: string; description: string; href: string }>;
+  };
   editorial: {
     title: string;
     body: string;
@@ -139,7 +153,15 @@ export type PageContent = {
   };
 };
 
-export const localizedPath = (locale: Locale) => (locale === "zh" ? "/" : `/${locale}/`);
+export const localizedPath = (locale: Locale) => (locale === "zh" ? "/zh/" : `/${locale}/`);
+
+// x-default 指向西班牙语主版本（巴拉圭本地搜索为主），其余语言版本映射到对应 es 路径。
+export const xDefaultPath = (path: string): string => {
+  if (!path || path === "/") return "/es/";
+  const matched = path.match(/^\/(zh|en|gn|es)\/(.*)$/);
+  if (matched) return `/es/${matched[2]}`;
+  return "/es/";
+};
 
 export const alternateLinks = locales.map((locale) => ({
   locale,
@@ -1388,9 +1410,9 @@ export const contentByLocale: Record<Locale, PageContent> = {
   },
   es: {
     localeName: "Español",
-    title: "Parque de la Salud | Guía del parque urbano de la salud en Asunción, Paraguay",
+    title: "Parque de la Salud (Asunción): horario, acceso, mapa y fotos",
     description:
-      "Guía en cuatro idiomas sobre el Parque de la Salud, con contexto geográfico, ecología urbana, transporte, fotos del lugar y enlaces oficiales.",
+      "Parque de la Salud del IPS en Asunción: consulta horario, acceso, ubicación, senderos, distancia del circuito, servicios, fotos y consejos de visita.",
     nav: {
       overview: "Panorama",
       science: "Ciencia",
@@ -1402,7 +1424,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
     },
     hero: {
       eyebrow: "Asunción, Paraguay | Un espacio verde urbano y parque de la salud",
-      headline: "Parque de la Salud",
+      headline: "Parque de la Salud del IPS en Asunción",
       summary:
         "Esta es una guía divulgativa no lucrativa del Parque de la Salud. Se centra en la ubicación del parque, la ecología urbana, cómo llegar y fotos del lugar, sin reservas, promociones ni avales comerciales.",
       ratingLabel: "Calificación de Google",
@@ -1420,6 +1442,41 @@ export const contentByLocale: Record<Locale, PageContent> = {
       { label: "Contexto urbano", value: "Capital de Paraguay, junto al recinto de salud del IPS" },
       { label: "Ideal para", value: "Familias, caminantes, observadores de la naturaleza y visitantes" },
     ],
+    quickFacts: {
+      title: "Datos para visitar",
+      items: [
+        { label: "Horario", value: "06:00–21:00", note: "Todos los días" },
+        { label: "Entrada", value: "Libre y gratuita", note: "Sin costo de acceso" },
+        { label: "Ubicación", value: "Doctor Manuel Peña, Asunción", note: "Código postal 8000" },
+        { label: "Circuito", value: "≈ 1,5 km", note: "Sendero principal" },
+        { label: "Ideal para", value: "Caminar · correr · familias · niños" },
+        { label: "Servicios", value: "Baños · enfermería · ejercicios · áreas verdes" },
+      ],
+      verifiedLabel: "Última verificación",
+      verifiedValue: "octubre de 2026",
+      sourceLabel: "Fuente",
+      sourceValue: "Instituto de Previsión Social (IPS)",
+    },
+    explore: {
+      title: "Guías de visita",
+      links: [
+        {
+          title: "Horario y acceso",
+          description: "Horario, entrada, cómo llegar y dónde queda el parque.",
+          href: "/es/horario-y-acceso/",
+        },
+        {
+          title: "Fotos del parque",
+          description: "Senderos, áreas verdes y rincones del Parque de la Salud.",
+          href: "/es/fotos/",
+        },
+        {
+          title: "Senderos y circuitos",
+          description: "Kilómetros de senderos y recorridos a pie.",
+          href: "/es/senderos-y-circuitos/",
+        },
+      ],
+    },
     story: {
       title: "Historia, contexto y entorno urbano",
       intro:

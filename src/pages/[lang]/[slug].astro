@@ -6,13 +6,13 @@ import { locales, type Locale } from "../../data/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export function getStaticPaths() {
-  return locales
-    .filter((locale) => locale !== "zh")
-    .flatMap((locale) => legalPageKeys.map((key) => ({ params: { lang: locale, slug: legalSlugByKey[key] } })));
+  return locales.flatMap((locale) =>
+    legalPageKeys.map((key) => ({ params: { lang: locale, slug: legalSlugByKey[key] } })),
+  );
 }
 
 const langParam = Astro.params.lang as Locale;
-const locale = locales.includes(langParam) && langParam !== "zh" ? langParam : "en";
+const locale = locales.includes(langParam) ? langParam : "en";
 const slug = Astro.params.slug ?? "";
 const pageKey = legalKeyBySlug[slug];
 
@@ -46,6 +46,7 @@ const structuredData = {
   canonicalPath={localizedLegalPath(locale, pageKey as LegalPageKey)}
   alternateUrls={legalAlternateUrls(pageKey as LegalPageKey, siteOrigin)}
   structuredData={structuredData}
+  noindex={true}
 >
   <LegalPage
     locale={locale}
