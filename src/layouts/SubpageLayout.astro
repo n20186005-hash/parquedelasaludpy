@@ -1,4 +1,5 @@
 ---
+import { nearbyLinks } from "../data/nearby";
 import BaseLayout from "./BaseLayout.astro";
 import { siteMeta } from "../data/site";
 
@@ -6,6 +7,8 @@ interface SubpageSection {
   title: string;
   intro?: string;
   paragraphs?: string[];
+  steps?: readonly string[];
+  links?: Array<{ label: string; href: string }>;
   cards?: Array<{ title: string; body: string }>;
   table?: Array<{ label: string; value: string; note?: string }>;
 }
@@ -14,6 +17,10 @@ interface Props {
   title: string;
   description: string;
   eyebrow: string;
+  heroImage?: string;
+  heroHours?: string;
+  mapsUrl?: string;
+  galleryIntro?: string;
   heroTitle: string;
   heroSummary: string;
   sections: SubpageSection[];
@@ -29,6 +36,10 @@ const {
   eyebrow,
   heroTitle,
   heroSummary,
+  heroImage = siteMeta.heroImage,
+  heroHours,
+  mapsUrl = siteMeta.mapsUrl,
+  galleryIntro = "Imágenes de referencia del Parque de la Salud en Asunción antes de la visita.",
   sections,
   faq,
   faqTitle = "Preguntas frecuentes",
@@ -67,10 +78,17 @@ const pageSchema = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [breadcrumb, pageSchema, faqSchema],
+  "@graph": [breadcrumb, pageSchema, ...(faq.length ? [faqSchema] : [])],
 };
 
 const related = [
+  { title: "Qué visitar cerca", href: "/es/alrededores/", desc: "Parques, museos y paseos en Asunción y Luque." },
+  ...nearbyLinks,
+  {
+    title: "Jardín Botánico y Zoológico",
+    href: "/es/jardin-botanico-y-zoologico/",
+    desc: "Paseo arbolado, Casa Baja y acceso al zoológico al norte de Asunción.",
+  },
   {
     title: "Horario y acceso",
     href: "/es/horario-y-acceso/",
@@ -97,6 +115,8 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
   description={description}
   canonicalPath={currentPath}
   structuredData={structuredData}
+  alternateUrls={[]}
+  socialImage={heroImage}
 >
   <div class="min-h-screen">
     <header class="sticky top-0 z-30 border-b border-white/30 bg-[#f7f5ef]/85 backdrop-blur">
@@ -112,7 +132,7 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
       <section class="relative isolate overflow-hidden">
         <div
           class="absolute inset-0 bg-cover bg-center"
-          style={`background-image:url(${siteMeta.heroImage});`}
+          style={`background-image:url(${heroImage});`}
         ></div>
         <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,15,24,0.30),rgba(7,15,24,0.78))]"></div>
         <div class="relative mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
@@ -123,9 +143,15 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
             {heroTitle}
           </h1>
           <p class="mt-6 max-w-2xl text-base leading-7 text-white/85 md:text-lg">{heroSummary}</p>
+          {heroHours && (
+            <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white">
+              <span>{heroHours}</span>
+              <a href={mapsUrl} class="underline">Calificación y reseñas en Google Maps</a>
+            </div>
+          )}
           <div class="mt-8 flex flex-wrap gap-3">
             <a
-              href={siteMeta.mapsUrl}
+              href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               class="rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-slate-100"
@@ -142,6 +168,32 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
         </div>
       </section>
 
+      {mapsUrl === siteMeta.mapsUrl && <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8" aria-labelledby="datos-visita">
+        <h2 id="datos-visita" class="text-3xl font-semibold tracking-tight text-slate-950">Información para la visita</h2>
+        <dl class="mt-6 grid gap-4 rounded-[1.75rem] border border-stone-200/80 bg-white/85 p-6 sm:grid-cols-2">
+          <div>
+            <dt class="font-semibold">Administración</dt>
+            <dd><a class="underline" href="https://portal.ips.gov.py/sistemas/ipsportal/contenido.php?sn=17">Instituto de Previsión Social (IPS)</a></dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Ubicación</dt>
+            <dd>Dr. Manuel Peña y Augusto Roa Bastos, barrio Santo Domingo, Asunción</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Entrada y servicios</dt>
+            <dd>Acceso gratuito. Lleva tu cédula o pasaporte para el registro. Hay baños y un puesto de enfermería junto al acceso principal.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Cómo llegar</dt>
+            <dd>En auto o taxi, busca el acceso por Dr. Manuel Peña. En ómnibus, planifica el último tramo a pie hasta esa entrada.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold">Valoración y opiniones</dt>
+            <dd><a class="underline" href={mapsUrl}>Consulta la calificación y las reseñas en Google Maps</a></dd>
+          </div>
+        </dl>
+      </section>}
+
       {
         sections.map((section) => (
           <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
@@ -149,6 +201,16 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
               <h2 class="text-3xl font-semibold tracking-tight text-slate-950">{section.title}</h2>
               {section.intro && <p class="mt-5 text-base leading-7 text-slate-600">{section.intro}</p>}
             </div>
+            {section.steps && (
+              <ol class="mt-6 list-decimal space-y-3 pl-6 text-slate-700">
+                {section.steps.map((step) => <li>{step}</li>)}
+              </ol>
+            )}
+            {section.links && (
+              <ul class="mt-5 flex flex-wrap gap-5 text-sm">
+                {section.links.map(({ label, href }) => <li><a class="underline" href={href}>{label}</a></li>)}
+              </ul>
+            )}
             {section.paragraphs && (
               <div class="mt-8 grid gap-4 sm:grid-cols-2">
                 {section.paragraphs.map((text) => (
@@ -191,7 +253,7 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
             <div class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
               <h2 class="text-3xl font-semibold tracking-tight text-slate-950">Galería de fotos</h2>
               <p class="mt-5 max-w-3xl text-base leading-7 text-slate-600">
-                Imágenes de referencia del Parque de la Salud en Asunción antes de la visita.
+                {galleryIntro}
               </p>
               <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {
@@ -214,7 +276,9 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
         )
       }
 
-      <section class="border-t border-stone-200/70 bg-[#f4f1e8]">
+      <slot />
+
+      {faq.length > 0 && <section class="border-t border-stone-200/70 bg-[#f4f1e8]">
         <div class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
           <div class="max-w-3xl">
             <h2 class="text-3xl font-semibold tracking-tight text-slate-950">{faqTitle}</h2>
@@ -234,7 +298,7 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
             }
           </div>
         </div>
-      </section>
+      </section>}
 
       <section class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
         <h2 class="text-sm font-semibold tracking-[0.18em] text-slate-500 uppercase">Más guías</h2>
@@ -268,7 +332,7 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
           </div>
         </div>
         <a
-          href={siteMeta.mapsUrl}
+          href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="shrink-0 rounded-full border border-slate-300 bg-white/50 px-6 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-white"

@@ -1,0 +1,82 @@
+---
+import { northStay } from "../../data/visit-planning";
+import SubpageLayout from "../../layouts/SubpageLayout.astro";
+
+const name = "Jardín Botánico y Zoológico de Asunción";
+const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + ", Avenida Artigas, Paraguay");
+const heroImage = "/nearby/jardin-botanico.jpg";
+const hours = "El zoológico cierra los lunes. Consulta el horario y la tarifa de cada recinto en el portal municipal antes de salir.";
+const approach = "Desde el Parque de la Salud, fija como destino el acceso del Jardín Botánico sobre la avenida Artigas. Si vas en ómnibus, busca una parada sobre esa avenida y revisa el tramo a pie hasta el portón.";
+const address = "Avenida General José Gervasio Artigas, Asunción";
+const directions = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(name + ", " + address);
+const tickets = "El zoológico tiene su propia tarifa de acceso. Consulta las tarifas municipales para el recinto que quieras visitar.";
+const municipal = "https://www.asuncion.gov.py/jbza/el-jardin-botanico-y-zoologico-de-asuncion-se-prepara-para-recibir-el-verano-con-gran-afluencia-de-visitantes-nacionales-y-extranjeros";
+const sections = [
+  {
+    title: "Sobre el Jardín Botánico y Zoológico de Asunción",
+    intro: "La Municipalidad de Asunción administra el Jardín Botánico y Zoológico.",
+    paragraphs: ["La Casa Baja vincula el paseo con el patrimonio de la ciudad. Esta construcción colonial asociada a la familia de Juana Pabla Carrillo alberga el Museo de Historia Natural e Indigenista, entre los recorridos arbolados del predio."],
+  },
+  { title: "Explora el lugar", intro: "Desde el portón de Artigas puedes organizar un paseo arbolado y añadir una visita al zoológico o a la Casa Baja." },
+  { title: "Consejos para la visita", intro: "Si tu prioridad es el zoológico, programa la visita de martes a domingo y deja el paseo por los senderos para después." },
+  { title: "Qué distingue este lugar", intro: "El portón, el entorno de la Escuela Artigas y la Casa Baja muestran tres escalas del predio: acceso urbano, patrimonio y jardín." },
+  {
+    title: "Información básica",
+    intro: "El predio reúne paseos arbolados, el zoológico y un museo instalado en una casa histórica. La Municipalidad de Asunción administra el conjunto.",
+    table: [
+      { label: "Acceso", value: "Avenida General José Gervasio Artigas, Asunción" },
+      { label: "Horario y entradas", value: hours },
+      { label: "Transporte", value: approach },
+    ],
+  },
+  { title: "Horarios", intro: hours, links: [{ label: "Información del jardín y zoológico municipal", href: municipal }] },
+  { title: "Entradas y precios", intro: tickets },
+  { title: "Transporte", intro: approach, links: [{ label: "Calcular el trayecto", href: directions }] },
+  {
+    title: "Historia y arquitectura de la Casa Baja",
+    intro: "El Museo de Historia Natural e Indigenista ocupa la Casa Baja, una construcción colonial vinculada a la familia de Juana Pabla Carrillo. Dedica un momento a la fachada antes de entrar y deja tiempo para las colecciones del museo si está abierto.",
+  },
+  {
+    title: "Cómo organizar el paseo",
+    steps: [
+      "Entra por Artigas y ubica el portón para el regreso. El entorno de la Escuela Artigas sirve como referencia en el acceso.",
+      "Elige un paseo por el sector arbolado y continúa hacia la Casa Baja para combinar aire libre y patrimonio.",
+      "Si el zoológico es el motivo principal de la visita, reserva tiempo para ese recinto y programa el paseo de martes a domingo.",
+    ],
+  },
+  {
+    title: "Antes de entrar y dónde tomar fotos",
+    paragraphs: [
+      "Encuadra el letrero y el portón desde el acceso peatonal para identificar el lugar en una foto. En la Casa Baja, retrocede lo suficiente para incluir la fachada completa.",
+      "Si viajas en familia, acuerda un punto de encuentro en el acceso y lleva agua para el tramo al aire libre.",
+    ],
+  },
+  { title: "Dónde alojarse", intro: northStay },
+  { title: "Opiniones de visitantes", links: [{ label: "Calificación y reseñas en Google Maps", href: mapsUrl }] },
+  { title: "Dirección y mapa", intro: address, links: [{ label: "Abrir ubicación", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
+];
+const faq = [
+  { question: "¿Quién administra el Jardín Botánico?", answer: "La Municipalidad de Asunción administra el Jardín Botánico y Zoológico." },
+  { question: "¿Por dónde se llega?", answer: approach },
+  { question: "¿Abre el zoológico el lunes?", answer: "El zoológico cierra los lunes por manejo interno de los animales." },
+  { question: "¿Qué edificio alberga el museo?", answer: "El Museo de Historia Natural e Indigenista está en la Casa Baja." },
+  { question: "¿Qué puedo fotografiar al llegar?", answer: "El portón y el letrero de entrada permiten situar el paseo desde la avenida Artigas." },
+  { question: "¿La entrada al zoológico tiene tarifa propia?", answer: tickets },
+  { question: "¿Qué zona sirve de base para visitar el jardín?", answer: northStay },
+];
+---
+
+<SubpageLayout
+  title={name + " | Acceso, paseo y Casa Baja"}
+  description="Cómo llegar al Jardín Botánico y Zoológico por Artigas, qué ver en la Casa Baja y cómo organizar la visita en Asunción."
+  eyebrow="Qué visitar cerca"
+  heroTitle={name}
+  heroSummary="Entra por la avenida Artigas para combinar un paseo arbolado con la Casa Baja y el zoológico municipal."
+  heroHours="Zoológico: cerrado los lunes"
+  {heroImage}
+  {mapsUrl}
+  {sections}
+  {faq}
+  galleryIntro="Entrada al Jardín Botánico y Zoológico desde la avenida Artigas."
+  gallery={[{ src: heroImage, alt: "Portón del Jardín Botánico y Zoológico de Asunción", caption: "Entrada del Jardín Botánico y Zoológico de Asunción. Wikimedia Commons." }]}
+/>

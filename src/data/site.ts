@@ -1032,7 +1032,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
     localeName: "Avañe'ẽ",
     title: "Parque de la Salud | Asunción, Paraguay arandu kuatia",
     description:
-      "Parque de la Salud rehegua marandu, 4 ñe'ẽme: karaiñe'ẽ, inglés, avañe'ẽ ha español; jahecha tenda, ka'aguy, jeho ha ta'anga.",
+      "Marandu Parque de la Salud rehegua irundy ñe’ẽme: chino, inglés, avañe’ẽ ha castellano. Ehecha moõpa opyta, mba’éichapa ikatu reho, ha umi ta’anga.",
     nav: {
       overview: "Marandu",
       science: "Ciencia",
@@ -1040,7 +1040,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
       gallery: "Ta'anga",
       practical: "Poră",
       faq: "Porandu",
-      links: "Enlace",
+      links: "Joajuha",
     },
     hero: {
       eyebrow: "Paraguái, Asunción | ka'aguy ha salud renda",
@@ -1052,8 +1052,8 @@ export const contentByLocale: Record<Locale, PageContent> = {
       addressLabel: "Kotyre",
       phoneLabel: "Telefono",
       plusCodeLabel: "Plus Code",
-      mapsCta: "Ejesapa Google Maps-pe",
-      galleryCta: "Ejesapa ta'anga",
+      mapsCta: "Ehecha Google Maps-pe",
+      galleryCta: "Ehecha ta’angakuéra",
     },
     metricsTitle: "Marandu tenondegua",
     metrics: [
@@ -1215,13 +1215,13 @@ export const contentByLocale: Record<Locale, PageContent> = {
     photos: {
       title: "Ta'anga",
       intro: "Ta'anga parque mba'e, jejecha mboyve.",
-      mapsCta: "Ejesapa Google Maps-pe",
+      mapsCta: "Ehecha Google Maps-pe",
       altPrefix: "Parque de la Salud ta'anga",
     },
     reviews: {
       title: "Turista jehechauka",
       intro: "Turista ohechaukáva oñe'ẽ mbore.",
-      mapsCta: "Ejesapa Google Maps-pe",
+      mapsCta: "Ehecha Google Maps-pe",
       themes: [
         {
           title: "Ka'aguy ha py'aguapy",

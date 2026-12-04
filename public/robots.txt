@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://parquedelasaludpy.com/sitemap.xml

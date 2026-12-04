@@ -1,0 +1,30 @@
+---
+import SubpageLayout from "../../layouts/SubpageLayout.astro";
+import { asuncionPlaces } from "../../data/asuncion-places";
+import { nearbyLinks } from "../../data/nearby";
+
+const links = [
+  { title: "Jardín Botánico y Zoológico de Asunción", href: "/es/jardin-botanico-y-zoologico/", desc: "Paseo arbolado, Casa Baja y zoológico." },
+  ...nearbyLinks,
+  ...asuncionPlaces.map((place) => ({ title: place.name, href: `/es/${place.slug}/`, desc: place.entrance })),
+];
+---
+
+<SubpageLayout
+  title="Qué visitar cerca del Parque de la Salud | Asunción"
+  description="Parques, museos, mercados y paseos en Asunción y Luque, con guías propias para cada destino."
+  eyebrow="Asunción y Luque"
+  heroTitle="Qué visitar cerca del Parque de la Salud"
+  heroSummary="Busca parques, museos, mercados y paseos del centro histórico por lugar de entrada."
+  sections={[]}
+  faq={[]}
+>
+  <nav class="mx-auto grid max-w-7xl gap-4 px-5 py-12 sm:grid-cols-2 lg:grid-cols-3 lg:px-8" aria-label="Lugares para visitar">
+    {links.map(({ title, href, desc }) => (
+      <a href={href} class="rounded-2xl border border-stone-200 bg-white/85 p-5 hover:border-slate-400">
+        <span class="block font-semibold">{title}</span>
+        <span class="mt-2 block text-sm text-slate-600">{desc}</span>
+      </a>
+    ))}
+  </nav>
+</SubpageLayout>

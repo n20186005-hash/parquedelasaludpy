@@ -10,9 +10,10 @@ interface Props {
   alternateUrls?: Array<{ href: string; hreflang: string }>;
   structuredData?: Record<string, unknown> | null;
   noindex?: boolean;
+  socialImage?: string;
 }
 
-const { locale, title, description, canonicalPath: customCanonicalPath, alternateUrls, structuredData, noindex } = Astro.props;
+const { locale, title, description, canonicalPath: customCanonicalPath, alternateUrls, structuredData, noindex, socialImage = siteMeta.ogImage } = Astro.props;
 const canonicalPath = customCanonicalPath ?? localizedPath(locale);
 const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? `https://${siteMeta.domain}`;
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
@@ -82,16 +83,16 @@ const pageStructuredData = structuredData === undefined ? tourismSchema : struct
         />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+    {alternateUrls?.length !== 0 && <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={`${siteOrigin}${siteMeta.ogImage}`} />
+    <meta property="og:image" content={`${siteOrigin}${socialImage}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${siteOrigin}${siteMeta.ogImage}`} />
+    <meta name="twitter:image" content={`${siteOrigin}${socialImage}`} />
     {pageStructuredData && <script type="application/ld+json" set:html={JSON.stringify(pageStructuredData)} />}
   </head>
   <body class="antialiased">

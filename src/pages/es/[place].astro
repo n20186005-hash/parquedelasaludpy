@@ -1,0 +1,111 @@
+---
+import SubpageLayout from "../../layouts/SubpageLayout.astro";
+import { asuncionPlaces } from "../../data/asuncion-places";
+import { centreStay, northStay, visitPlanning } from "../../data/visit-planning";
+import { asuncionContext } from "../../data/asuncion-context";
+import photoSources from "../../data/asuncion-photos.json";
+
+export function getStaticPaths() {
+  return asuncionPlaces.map((place) => ({
+    params: { place: place.slug },
+    props: { place },
+  }));
+}
+
+const { place } = Astro.props;
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name}, ${place.entrance}, Asunción, Paraguay`)}`;
+const photo = photoSources[place.slug];
+const municipalPhotos: Partial<Record<(typeof asuncionPlaces)[number]["slug"], string>> = {
+  "barrio-chacarita": "Otra vista del barrio Chacarita",
+  "escalinata-antequera": "Otra perspectiva de la Escalinata de Antequera",
+  "loma-san-jeronimo": "Vista adicional de Loma San Jerónimo",
+  "iglesia-encarnacion": "Vista adicional de la Iglesia de la Encarnación",
+};
+const extraPhoto = municipalPhotos[place.slug];
+const heroImage = `/nearby/${place.slug}.webp`;
+const managers: Partial<Record<(typeof asuncionPlaces)[number]["slug"], string>> = {
+  "palacio-de-lopez": "Presidencia de la República",
+  cabildo: "Congreso Nacional · Centro Cultural de la República",
+  "manzana-de-la-rivera": "Municipalidad de Asunción · Cultura y Turismo",
+  "teatro-municipal": "Municipalidad de Asunción · Cultura y Turismo",
+  "museo-bellas-artes": "Secretaría Nacional de Cultura",
+  "mercado-cuatro": "Municipalidad de Asunción",
+  "mercado-de-abasto": "Municipalidad de Asunción",
+  "cementerio-recoleta": "Municipalidad de Asunción",
+};
+const manager = managers[place.slug];
+const [management, background] = asuncionContext[place.slug];
+const gallery = [{ src: heroImage, alt: place.name, caption: photo.credit }];
+if (extraPhoto) {
+  gallery.push({
+    src: `/nearby/${place.slug}-2.webp`,
+    alt: extraPhoto,
+    caption: `${extraPhoto} · Municipalidad de Asunción / COFILMA`,
+  });
+}
+const plan = visitPlanning[place.slug];
+const north = ["museo-del-barro", "cine-canisa", "puente-heroes-del-chaco"].includes(place.slug);
+const stay = north ? northStay : centreStay;
+const accessQuery = encodeURIComponent(`${place.name}, ${place.entrance}, Asunción, Paraguay`);
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${accessQuery}`;
+const transport = north
+  ? `Desde el Parque de la Salud, pide el traslado hasta ${place.entrance}. Para el regreso, guarda ese punto de recogida.`
+  : `Si combinas varias paradas en Asunción, llega primero a ${place.entrance}. Revisa la ruta a pie antes de enlazar con el siguiente destino.`;
+const sections = [
+  { title: `Sobre ${place.name}`, intro: management },
+  { title: "Explora el lugar", intro: `Añade ${place.name} a tu itinerario por Asunción, con llegada por ${place.entrance}.` },
+  { title: "Consejos para la visita", intro: plan.tip },
+  { title: "Qué distingue este lugar", intro: place.detail },
+  { title: "Información básica", table: [
+    { label: "Destino", value: place.name },
+    { label: "Acceso o punto de partida", value: `${place.entrance}, Asunción` },
+    ...(manager ? [{ label: "Administración", value: manager }] : []),
+  ] },
+  { title: "Horarios", intro: plan.hours, paragraphs: [place.visit], links: "source" in plan ? [{ label: "Horario publicado por el museo", href: plan.source }] : undefined },
+  { title: "Entradas y precios", intro: plan.tickets },
+  { title: "Transporte", intro: transport, links: [{ label: "Calcular el trayecto", href: directions }] },
+  { title: "Historia, arquitectura y experiencia", intro: place.detail, paragraphs: [background] },
+  { title: "Recorrido recomendado", steps: [`Empieza en ${place.entrance}.`, place.route] },
+  { title: "Antes de entrar", intro: place.visit },
+  { title: "Dónde tomar fotos", intro: place.photo },
+  { title: "Dónde alojarse", intro: stay },
+  { title: "Opiniones de visitantes", links: [{ label: `Calificación y reseñas de ${place.name}`, href: mapsUrl }] },
+  { title: "Dirección y mapa", intro: `${place.entrance}, Asunción, Paraguay`, links: [{ label: "Abrir ubicación", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
+];
+const faq = [
+  { question: "¿Dónde empiezo la visita?", answer: place.entrance },
+  { question: "¿Qué conviene mirar primero?", answer: place.detail },
+  { question: "¿Cómo integro esta parada en mi paseo?", answer: place.route },
+  { question: "¿Qué debo considerar antes de ir?", answer: place.visit },
+  { question: "¿Dónde puedo tomar una foto?", answer: place.photo },
+  { question: "¿Quién está a cargo?", answer: management },
+  { question: "¿En qué horario conviene llegar?", answer: plan.hours },
+  { question: "¿Cuánto cuesta el acceso?", answer: plan.tickets },
+  { question: "¿En qué zona me conviene alojarme?", answer: stay },
+];
+---
+
+<SubpageLayout
+  title={`${place.name} en Asunción | Acceso y qué ver`}
+  description={place.detail}
+  eyebrow="Qué visitar cerca"
+  heroTitle={place.name}
+  heroSummary={place.detail}
+  heroHours={plan.hours}
+  {heroImage}
+  {mapsUrl}
+  {sections}
+  {faq}
+  galleryIntro={place.name}
+  {gallery}
+>
+  <section class="mx-auto max-w-7xl px-5 pb-12 lg:px-8">
+    <h2 class="text-xl font-semibold">Mapa, reseñas y recursos</h2>
+    <ul class="mt-4 flex flex-wrap gap-5 text-sm">
+      <li><a class="underline" href={mapsUrl}>Ubicación y reseñas en Google Maps</a></li>
+      <li><a class="underline" href={photo.page}>Fuente de la fotografía</a></li>
+      <li><a class="underline" href="https://www.asuncion.gov.py/turismo-en-asuncion">Información turística de Asunción</a></li>
+      <li><a class="underline" href="/es/alrededores/">Más lugares para visitar</a></li>
+    </ul>
+  </section>
+</SubpageLayout>
