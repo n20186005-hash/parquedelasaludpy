@@ -3,6 +3,7 @@ import SubpageLayout from "../../layouts/SubpageLayout.astro";
 import { asuncionPlaces } from "../../data/asuncion-places";
 import { centreStay, northStay, visitPlanning } from "../../data/visit-planning";
 import { asuncionContext } from "../../data/asuncion-context";
+import { featuredGuide } from "../../data/featured-guides";
 import { visitDetails } from "../../data/visit-details";
 import { visitorRating } from "../../data/visitor-ratings";
 import photoSources from "../../data/asuncion-photos.json";
@@ -15,7 +16,8 @@ export function getStaticPaths() {
 }
 
 const { place } = Astro.props;
-const accessQuery = encodeURIComponent(`${place.name}, ${place.entrance}, Asunción, Paraguay`);
+const featured = featuredGuide(place.slug);
+const accessQuery = encodeURIComponent(featured?.address ?? `${place.name}, ${place.entrance}, Asunción, Paraguay`);
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${accessQuery}`;
 const visit = visitDetails[place.slug];
 const rating = visitorRating(place.slug);
@@ -59,9 +61,9 @@ const transport = visit?.transport ?? (north
   ? `Desde el Parque de la Salud, pide el traslado hasta ${place.entrance}. Para el regreso, guarda ese punto de recogida.`
   : `Si combinas varias paradas en Asunción, llega primero a ${place.entrance}. Revisa la ruta a pie antes de enlazar con el siguiente destino.`);
 const sections = [
-  { title: `Sobre ${place.name}`, intro: management, links: visit ? [{ label: "Información de la administración", href: visit.source }] : undefined },
-  { title: "Explora el lugar", intro: `Añade ${place.name} a tu itinerario por Asunción, con llegada por ${place.entrance}.` },
-  { title: "Consejos para la visita", intro: plan.tip },
+  { title: `Sobre ${place.name}`, intro: featured?.about ?? management, links: visit ? [{ label: "Información de la administración", href: featured?.authorityUrl ?? visit.source }] : undefined },
+  { title: "Explora el lugar", intro: featured?.observation ?? `Añade ${place.name} a tu itinerario por Asunción, con llegada por ${place.entrance}.` },
+  { title: "Consejos para la visita", intro: plan.tip, paragraphs: featured ? [featured.tips] : undefined },
   { title: "Qué distingue este lugar", intro: place.detail },
   { title: "Información básica", table: [
     { label: "Destino", value: place.name },
@@ -73,9 +75,9 @@ const sections = [
   { title: "Entradas y precios", intro: plan.tickets },
   { title: "Transporte", intro: transport, links: [{ label: "Calcular el trayecto", href: directions }] },
   { title: "Historia, arquitectura y experiencia", intro: place.detail, paragraphs: [background] },
-  { title: "Recorrido recomendado", steps: [`Empieza en ${place.entrance}.`, place.route, ...(related ? [`Continúa hacia ${related.name} si quieres añadir otra parada.`] : [])], links: related ? [{ label: `Guía de ${related.name}`, href: `/es/${related.slug}/` }] : undefined },
+  { title: "Recorrido recomendado", steps: [...(featured?.steps ?? [`Empieza en ${place.entrance}.`, place.route]), ...(related ? [`Continúa hacia ${related.name} si quieres añadir otra parada.`] : [])], links: related ? [{ label: `Guía de ${related.name}`, href: `/es/${related.slug}/` }] : undefined },
   { title: "Antes de entrar", intro: place.visit },
-  { title: "Dónde tomar fotos", intro: place.photo },
+  { title: "Dónde tomar fotos", intro: place.photo, paragraphs: featured ? [featured.photography] : undefined },
   { title: "Dónde alojarse", intro: stay },
   { title: "Opiniones de visitantes", intro: rating?.label, links: [{ label: `Calificación y reseñas de ${place.name}`, href: mapsUrl }, ...(rating ? [rating.source] : [])] },
   { title: "Dirección y mapa", intro: `${place.entrance}, Asunción, Paraguay`, links: [{ label: "Abrir ubicación", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
@@ -90,6 +92,7 @@ const faq = [
   { question: "¿En qué horario conviene llegar?", answer: plan.hours },
   { question: "¿Cuánto cuesta el acceso?", answer: plan.tickets },
   { question: "¿En qué zona me conviene alojarme?", answer: stay },
+  ...(featured?.faq ?? []),
 ];
 ---
 

@@ -2,12 +2,15 @@
 import SubpageLayout from "../layouts/SubpageLayout.astro";
 import { centreStay, northStay } from "../data/visit-planning";
 import { visitorRating } from "../data/visitor-ratings";
+import { featuredGuide } from "../data/featured-guides";
 import { nearby } from "../data/nearby";
 
 const { slug } = Astro.props as { slug: keyof typeof nearby };
 const place = nearby[slug];
+const featured = featuredGuide(slug);
+const locationQuery = encodeURIComponent(featured?.address ?? place.destination);
 const rating = visitorRating(slug);
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.destination)}`;
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${locationQuery}`;
 const heroImage = `/nearby/${slug}.webp`;
 const background = place.background;
 const luqueMuseum = "hours" in place;
@@ -15,15 +18,16 @@ const museum = luqueMuseum || slug === "casa-de-la-independencia";
 const hours = luqueMuseum ? place.hours : museum ? "Consulta la agenda de la Secretaría Nacional de Cultura para el horario del museo." : "Horario habitual publicado por el MOPC: 05:00–21:30.";
 const tickets = museum || slug === "parque-nu-guasu" ? "Entrada libre y gratuita." : "Acceso libre a los senderos de uso público.";
 const stay = luqueMuseum ? "Para empezar temprano en Ñu Guasu, busca alojamiento en Luque o cerca del aeropuerto. Si tu siguiente etapa es el casco histórico de Asunción, reserva allí y organiza el regreso desde el Paseo Central." : museum ? centreStay : northStay;
-const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.destination)}`;
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${locationQuery}`;
 const sections = [
   {
     title: `Sobre ${place.name}`,
-    intro: `La gestión del lugar corresponde a ${place.manager}.`,
-    paragraphs: [background],
+    intro: featured?.about ?? `La gestión del lugar corresponde a ${place.manager}.`,
+    paragraphs: featured ? undefined : [background],
+    links: featured ? [{ label: "Administración y datos del lugar", href: featured.authorityUrl }] : undefined,
   },
-  { title: "Explora el lugar", intro: place.summary },
-  { title: "Consejos para la visita", intro: place.route[0] },
+  { title: "Explora el lugar", intro: featured?.observation ?? place.summary },
+  { title: "Consejos para la visita", intro: featured?.tips ?? place.route[0] },
   { title: "Qué distingue este lugar", intro: place.detail },
   {
     title: "Información básica",
@@ -38,9 +42,9 @@ const sections = [
   { title: "Entradas y precios", intro: tickets },
   { title: "Transporte", intro: place.transport, links: [{ label: "Calcular el trayecto", href: directions }] },
   { title: luqueMuseum ? "Historia, arquitectura y experiencia" : "Historia, paisaje y experiencia", intro: background },
-  { title: "Recorrido recomendado", steps: place.route },
+  { title: "Recorrido recomendado", steps: featured?.steps ?? place.route },
   { title: "Antes de entrar", intro: museum ? "Reserva tiempo para leer las fichas de las salas y sigue el circuito indicado por el museo." : "Mantente en los recorridos habilitados y deja libres los cruces entre senderos." },
-  { title: "Dónde tomar fotos", intro: place.camera },
+  { title: "Dónde tomar fotos", intro: place.camera, paragraphs: featured ? [featured.photography] : undefined },
   { title: "Dónde alojarse", intro: stay },
   { title: "Opiniones de visitantes", intro: rating?.label, links: [{ label: "Calificación y reseñas en Google Maps", href: mapsUrl }, ...(rating ? [rating.source] : [])] },
   { title: "Dirección y mapa", intro: place.address, links: [{ label: "Abrir ubicación", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
@@ -67,6 +71,7 @@ const faq = [
   { question: "¿Qué puedo fotografiar?", answer: place.camera },
   { question: "¿Cuánto cuesta el acceso?", answer: tickets },
   { question: "¿Dónde conviene alojarse para combinar la visita con otras paradas?", answer: stay },
+  ...(featured?.faq ?? []),
 ];
 ---
 

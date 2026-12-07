@@ -1,4 +1,5 @@
 ---
+import { featuredGuides } from "../data/featured-guides";
 import { nearbyLinks } from "../data/nearby";
 import { alternateLinks, localizedPath, siteMeta, type Locale, type PageContent } from "../data/site";
 import { legalContentByLocale, localizedLegalPath } from "../data/legal";
@@ -9,6 +10,15 @@ interface Props {
 }
 
 const { locale, content } = Astro.props;
+const nearbyHeading = { zh: "周边游览", en: "Nearby attractions", gn: "Tenda oĩva ag̃ui", es: "Qué visitar cerca" }[locale];
+const nearbyIndexLabel = {
+  zh: "查看全部周边景点（西班牙语）", en: "See all nearby attractions (in Spanish)",
+  gn: "Ehecha opa tenda oĩva ag̃ui (castellano-pe)", es: "Ver todos los lugares cerca del Parque de la Salud",
+}[locale];
+const nearbyCards = featuredGuides.map((guide) => ({
+  href: `/es/${guide.slug}/`,
+  title: locale === "zh" ? guide.nameZh : locale === "en" ? guide.nameEn : guide.name,
+}));
 const displayAddress = locale === "zh" ? siteMeta.addressZh : siteMeta.address;
 const displayPlusCode = locale === "zh" ? siteMeta.plusCodeZh : siteMeta.plusCode;
 const legalLabels = legalContentByLocale[locale].footerLinks;
@@ -493,27 +503,20 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
         }
       </div>
     </section>
-    {locale !== "es" && (
-      <div class="mx-auto max-w-7xl px-5 pb-10 lg:px-8">
-        <a class="font-semibold underline" href="/es/alrededores/" hreflang="es">
-          {{ zh: "周边景点指南（西班牙语）", en: "Nearby attractions (in Spanish)", gn: "Tenda oĩva ag̃ui (castellano-pe)" }[locale]}
-        </a>
-      </div>
-    )}
-    {locale === "es" && (
-      <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
-        <h2 class="text-3xl font-semibold tracking-tight text-slate-950">Qué visitar cerca</h2>
-        <a class="mt-4 block font-semibold underline" href="/es/alrededores/">Ver todos los lugares cerca del Parque de la Salud</a>
+    <section class="mx-auto max-w-7xl px-5 py-12 lg:px-8" aria-labelledby="nearby-attractions">
+      <h2 id="nearby-attractions" class="text-3xl font-semibold tracking-tight text-slate-950">{nearbyHeading}</h2>
+      <a class="mt-4 block font-semibold underline" href="/es/alrededores/" hreflang="es">{nearbyIndexLabel}</a>
+      {locale === "es" && (
         <a class="mt-5 inline-block rounded-2xl border border-stone-200 bg-white/85 p-5 font-semibold hover:underline" href="/es/jardin-botanico-y-zoologico/">
           Jardín Botánico y Zoológico de Asunción
         </a>
-        {nearbyLinks.map((link) => (
-          <a class="mr-3 mt-5 inline-block rounded-2xl border border-stone-200 bg-white/85 p-5 font-semibold hover:underline" href={link.href}>
-            {link.title}
-          </a>
-        ))}
-      </section>
-    )}
+      )}
+      {(locale === "es" ? [...nearbyLinks.filter((link) => !nearbyCards.some((card) => card.href === link.href)), ...nearbyCards] : nearbyCards).map((link) => (
+        <a class="mr-3 mt-5 inline-block rounded-2xl border border-stone-200 bg-white/85 p-5 font-semibold hover:underline" href={link.href} hreflang="es">
+          {link.title}
+        </a>
+      ))}
+    </section>
   </main>
 
   <footer class="border-t border-stone-200/70 bg-[#f4f1e8]">
