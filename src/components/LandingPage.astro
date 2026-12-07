@@ -1,5 +1,6 @@
 ---
 import { featuredGuides } from "../data/featured-guides";
+import { regionalGuides, regionalGuidePath } from "../data/regional-guides";
 import { nearbyLinks } from "../data/nearby";
 import { alternateLinks, localizedPath, siteMeta, type Locale, type PageContent } from "../data/site";
 import { legalContentByLocale, localizedLegalPath } from "../data/legal";
@@ -15,6 +16,13 @@ const nearbyIndexLabel = {
   zh: "查看全部周边景点（西班牙语）", en: "See all nearby attractions (in Spanish)",
   gn: "Ehecha opa tenda oĩva ag̃ui (castellano-pe)", es: "Ver todos los lugares cerca del Parque de la Salud",
 }[locale];
+const regionalHeading = {
+  zh: "按地区浏览周边专页（西班牙语）",
+  en: "Explore by city (in Spanish)",
+  gn: "Tenda tavaguasúre (castellano-pe)",
+  es: "Explora por ciudad",
+}[locale];
+const regionalCities = [...new Set(regionalGuides.map(({ city }) => city))];
 const nearbyCards = featuredGuides.map((guide) => ({
   href: `/es/${guide.slug}/`,
   title: locale === "zh" ? guide.nameZh : locale === "en" ? guide.nameEn : guide.name,
@@ -516,6 +524,21 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
           {link.title}
         </a>
       ))}
+      <details class="mt-6 rounded-2xl border border-stone-200 bg-white/85 p-5">
+        <summary class="cursor-pointer font-semibold">{regionalHeading}</summary>
+        <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {regionalCities.map((city) => (
+            <div>
+              <h3 class="font-semibold" lang="es">{city}</h3>
+              <ul class="mt-2 space-y-2 text-sm">
+                {regionalGuides.filter((guide) => guide.city === city).map((guide) => (
+                  <li><a class="underline" href={regionalGuidePath(guide.slug)} lang="es" hreflang="es">{guide.name}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </details>
     </section>
   </main>
 

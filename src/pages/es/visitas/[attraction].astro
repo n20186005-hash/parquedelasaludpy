@@ -13,6 +13,14 @@ const destination = encodeURIComponent(`${guide.name}, ${address}`);
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${destination}`;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(guide.coordinates)}`;
 const heroImage = `/nearby/${guide.slug}.webp`;
+const gallery = [{ src: heroImage, alt: guide.name, caption: `${guide.name} · SENATUR` }];
+if (guide.galleryCaption) {
+  gallery.push({
+    src: `/nearby/${guide.slug}-2.webp`,
+    alt: guide.galleryCaption,
+    caption: `${guide.galleryCaption} · SENATUR`,
+  });
+}
 const source = `https://visitparaguay.travel/places/${guide.slug}`;
 const related = regionalGuides
   .filter((item) => item.slug !== guide.slug && item.city === guide.city)
@@ -22,11 +30,11 @@ const related = regionalGuides
 const sections = [
   {
     title: `Sobre ${guide.name}`,
-    intro: `Gestión del lugar: ${guide.manager}.`,
-    paragraphs: [guide.background],
+    intro: guide.about,
     links: [{ label: "Información y fotografía de SENATUR", href: source }],
   },
-  { title: "Consejos para la visita", intro: guide.steps[0], paragraphs: [guide.steps[1]] },
+  { title: "Explora el lugar", intro: guide.introduction },
+  { title: "Consejos para la visita", intro: guide.tip },
   {
     title: "Información básica",
     table: [
@@ -36,9 +44,12 @@ const sections = [
       { label: "Entrada", value: guide.admission },
     ],
   },
+  { title: "Horarios de visita", intro: guide.hours },
+  { title: "Entradas y precios", intro: guide.admission },
   { title: "Transporte y último tramo a pie", intro: guide.transport, links: [{ label: "Calcular el trayecto al acceso", href: directions }] },
+  { title: "Historia, arquitectura y qué observar", intro: guide.background, paragraphs: [guide.observations] },
   { title: "Recorrido recomendado", steps: guide.steps },
-  { title: "Dónde tomar fotos", intro: guide.photography },
+  { title: "Dónde tomar fotos", intro: guide.photography, paragraphs: [guide.secondAngle] },
   { title: "Opiniones de visitantes", links: [{ label: "Consultar calificación y reseñas en Google Maps", href: mapsUrl }] },
   { title: "Dirección y mapa", intro: address, links: [{ label: "Abrir ficha del lugar", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
   {
@@ -51,6 +62,7 @@ const sections = [
 ];
 const faq = [
   guide.faq,
+  guide.accessFaq,
   { question: "¿Dónde empieza la visita?", answer: guide.transport },
   { question: "¿Qué horario debo tener en cuenta?", answer: guide.hours },
   { question: "¿Cuáles son las condiciones de entrada?", answer: guide.admission },
@@ -69,6 +81,6 @@ const faq = [
   {mapsUrl}
   {sections}
   {faq}
-  gallery={[{ src: heroImage, alt: guide.name, caption: `${guide.name} · SENATUR` }]}
-  galleryIntro={`Fotografía de ${guide.name}, publicada por SENATUR.`}
+  {gallery}
+  galleryIntro={`Imágenes de ${guide.name} publicadas por SENATUR.`}
 />
