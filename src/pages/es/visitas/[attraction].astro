@@ -1,0 +1,74 @@
+---
+import SubpageLayout from "../../../layouts/SubpageLayout.astro";
+import { regionalGuides, regionalGuidePath } from "../../../data/regional-guides";
+
+export function getStaticPaths() {
+  return regionalGuides.map((guide) => ({ params: { attraction: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const title = guide.name.includes(guide.city) ? guide.name : `${guide.name} · ${guide.city}`;
+const address = `${guide.address}, ${guide.city}, Paraguay`;
+const destination = encodeURIComponent(`${guide.name}, ${address}`);
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${destination}`;
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(guide.coordinates)}`;
+const heroImage = `/nearby/${guide.slug}.webp`;
+const source = `https://visitparaguay.travel/places/${guide.slug}`;
+const related = regionalGuides
+  .filter((item) => item.slug !== guide.slug && item.city === guide.city)
+  .slice(0, 3)
+  .map((item) => ({ label: item.name, href: regionalGuidePath(item.slug) }));
+
+const sections = [
+  {
+    title: `Sobre ${guide.name}`,
+    intro: `Gestión del lugar: ${guide.manager}.`,
+    paragraphs: [guide.background],
+    links: [{ label: "Información y fotografía de SENATUR", href: source }],
+  },
+  { title: "Consejos para la visita", intro: guide.steps[0], paragraphs: [guide.steps[1]] },
+  {
+    title: "Información básica",
+    table: [
+      { label: "Dirección", value: address },
+      { label: "Administración", value: guide.manager },
+      { label: "Apertura", value: guide.hours },
+      { label: "Entrada", value: guide.admission },
+    ],
+  },
+  { title: "Transporte y último tramo a pie", intro: guide.transport, links: [{ label: "Calcular el trayecto al acceso", href: directions }] },
+  { title: "Recorrido recomendado", steps: guide.steps },
+  { title: "Dónde tomar fotos", intro: guide.photography },
+  { title: "Opiniones de visitantes", links: [{ label: "Consultar calificación y reseñas en Google Maps", href: mapsUrl }] },
+  { title: "Dirección y mapa", intro: address, links: [{ label: "Abrir ficha del lugar", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
+  {
+    title: `Más lugares para visitar cerca de ${guide.city}`,
+    links: [
+      ...related,
+      { label: "Todas las guías de los alrededores", href: "/es/alrededores/" },
+    ],
+  },
+];
+const faq = [
+  guide.faq,
+  { question: "¿Dónde empieza la visita?", answer: guide.transport },
+  { question: "¿Qué horario debo tener en cuenta?", answer: guide.hours },
+  { question: "¿Cuáles son las condiciones de entrada?", answer: guide.admission },
+  { question: "¿Qué vista conviene fotografiar?", answer: guide.photography },
+];
+---
+
+<SubpageLayout
+  title={`${title} | Acceso y visita`}
+  description={`${guide.summary} ${guide.city}, Paraguay.`}
+  eyebrow={guide.city}
+  heroTitle={guide.name}
+  heroSummary={guide.summary}
+  heroHours={guide.hours}
+  {heroImage}
+  {mapsUrl}
+  {sections}
+  {faq}
+  gallery={[{ src: heroImage, alt: guide.name, caption: `${guide.name} · SENATUR` }]}
+  galleryIntro={`Fotografía de ${guide.name}, publicada por SENATUR.`}
+/>

@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { asuncionPlaces } from "../data/asuncion-places";
+import { regionalGuides, regionalGuidePath } from "../data/regional-guides";
 import { locales } from "../data/site";
 
 const guides = Object.keys(import.meta.glob("./es/*.astro"))
@@ -8,7 +9,7 @@ const guides = Object.keys(import.meta.glob("./es/*.astro"))
   .sort();
 
 export const GET: APIRoute = ({ site }) => {
-  const paths = [...locales.map((locale) => `/${locale}/`), ...guides, ...asuncionPlaces.map(({ slug }) => `/es/${slug}/`)];
+  const paths = [...locales.map((locale) => `/${locale}/`), ...guides, ...asuncionPlaces.map(({ slug }) => `/es/${slug}/`), ...regionalGuides.map(({ slug }) => regionalGuidePath(slug))];
   const entries = paths.map((path) => `  <url><loc>${new URL(path, site)}</loc></url>`);
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
