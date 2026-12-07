@@ -1,5 +1,7 @@
 ---
 import SubpageLayout from "../../../layouts/SubpageLayout.astro";
+import { regionalStays } from "../../../data/regional-stays";
+import { visitorRating } from "../../../data/visitor-ratings";
 import { regionalGuides, regionalGuidePath } from "../../../data/regional-guides";
 
 export function getStaticPaths() {
@@ -7,6 +9,8 @@ export function getStaticPaths() {
 }
 
 const { guide } = Astro.props;
+const rating = visitorRating(guide.slug);
+const stay = regionalStays[guide.city];
 const title = guide.name.includes(guide.city) ? guide.name : `${guide.name} · ${guide.city}`;
 const address = `${guide.address}, ${guide.city}, Paraguay`;
 const destination = encodeURIComponent(`${guide.name}, ${address}`);
@@ -35,9 +39,14 @@ const sections = [
   },
   { title: "Explora el lugar", intro: guide.introduction },
   { title: "Consejos para la visita", intro: guide.tip },
+  { title: "Qué distingue este lugar", intro: guide.observations },
   {
     title: "Información básica",
     table: [
+      { label: "Nombre", value: guide.name },
+      { label: "Tipo de visita", value: guide.type },
+      { label: "Municipio", value: guide.city },
+      ...(rating ? [{ label: "Calificación", value: rating.label }] : []),
       { label: "Dirección", value: address },
       { label: "Administración", value: guide.manager },
       { label: "Apertura", value: guide.hours },
@@ -47,10 +56,12 @@ const sections = [
   { title: "Horarios de visita", intro: guide.hours },
   { title: "Entradas y precios", intro: guide.admission },
   { title: "Transporte y último tramo a pie", intro: guide.transport, links: [{ label: "Calcular el trayecto al acceso", href: directions }] },
-  { title: "Historia, arquitectura y qué observar", intro: guide.background, paragraphs: [guide.observations] },
+  { title: "Historia, arquitectura y qué observar", intro: guide.background },
   { title: "Recorrido recomendado", steps: guide.steps },
+  { title: "Antes de entrar", intro: guide.beforeVisit },
   { title: "Dónde tomar fotos", intro: guide.photography, paragraphs: [guide.secondAngle] },
-  { title: "Opiniones de visitantes", links: [{ label: "Consultar calificación y reseñas en Google Maps", href: mapsUrl }] },
+  { title: "Dónde alojarse", intro: stay },
+  { title: "Opiniones de visitantes", intro: rating?.label, links: [{ label: "Consultar calificación y reseñas en Google Maps", href: mapsUrl }, ...(rating ? [rating.source] : [])] },
   { title: "Dirección y mapa", intro: address, links: [{ label: "Abrir ficha del lugar", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
   {
     title: `Más lugares para visitar cerca de ${guide.city}`,
@@ -63,6 +74,7 @@ const sections = [
 const faq = [
   guide.faq,
   guide.accessFaq,
+  guide.practicalFaq,
   { question: "¿Dónde empieza la visita?", answer: guide.transport },
   { question: "¿Qué horario debo tener en cuenta?", answer: guide.hours },
   { question: "¿Cuáles son las condiciones de entrada?", answer: guide.admission },
@@ -77,6 +89,7 @@ const faq = [
   heroTitle={guide.name}
   heroSummary={guide.summary}
   heroHours={guide.hours}
+  heroRating={rating?.label}
   {heroImage}
   {mapsUrl}
   {sections}

@@ -1,5 +1,6 @@
 ---
 import SubpageLayout from "../../layouts/SubpageLayout.astro";
+import { asuncionPractical } from "../../data/asuncion-practical";
 import { asuncionPlaces } from "../../data/asuncion-places";
 import { centreStay, northStay, visitPlanning } from "../../data/visit-planning";
 import { asuncionContext } from "../../data/asuncion-context";
@@ -16,6 +17,7 @@ export function getStaticPaths() {
 }
 
 const { place } = Astro.props;
+const practical = asuncionPractical[place.slug];
 const featured = featuredGuide(place.slug);
 const accessQuery = encodeURIComponent(featured?.address ?? `${place.name}, ${place.entrance}, Asunción, Paraguay`);
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${accessQuery}`;
@@ -67,11 +69,16 @@ const sections = [
   { title: "Qué distingue este lugar", intro: place.detail },
   { title: "Información básica", table: [
     { label: "Destino", value: place.name },
+    { label: "Tipo de visita", value: practical.type },
+    { label: "Ciudad y país", value: "Asunción, Paraguay" },
+    { label: "Horario", value: plan.hours },
+    { label: "Entrada", value: plan.tickets },
+    ...(rating ? [{ label: "Calificación", value: rating.label }] : []),
     { label: "Acceso o punto de partida", value: `${place.entrance}, Asunción` },
     { label: "Administración y gestión", value: manager ?? management },
     { label: "Cómo llegar", value: transport },
   ] },
-  { title: "Horarios", intro: plan.hours, paragraphs: [place.visit], links: "source" in plan ? [{ label: "Horario publicado por el museo", href: plan.source }] : visit ? [{ label: "Información de visita", href: visit.source }] : undefined },
+  { title: "Horarios", intro: plan.hours, paragraphs: [place.visit], links: "source" in plan ? [{ label: "Información de visita del recinto", href: plan.source }] : visit ? [{ label: "Información de visita", href: visit.source }] : undefined },
   { title: "Entradas y precios", intro: plan.tickets },
   { title: "Transporte", intro: transport, links: [{ label: "Calcular el trayecto", href: directions }] },
   { title: "Historia, arquitectura y experiencia", intro: place.detail, paragraphs: [background] },
@@ -83,6 +90,7 @@ const sections = [
   { title: "Dirección y mapa", intro: `${place.entrance}, Asunción, Paraguay`, links: [{ label: "Abrir ubicación", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
 ];
 const faq = [
+  practical.faq,
   { question: "¿Dónde empiezo la visita?", answer: place.entrance },
   { question: "¿Qué conviene mirar primero?", answer: place.detail },
   { question: "¿Cómo integro esta parada en mi paseo?", answer: place.route },

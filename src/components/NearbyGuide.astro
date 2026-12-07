@@ -15,7 +15,7 @@ const heroImage = `/nearby/${slug}.webp`;
 const background = place.background;
 const luqueMuseum = "hours" in place;
 const museum = luqueMuseum || slug === "casa-de-la-independencia";
-const hours = luqueMuseum ? place.hours : museum ? "Consulta la agenda de la Secretaría Nacional de Cultura para el horario del museo." : "Horario habitual publicado por el MOPC: 05:00–21:30.";
+const hours = luqueMuseum ? place.hours : museum ? "La Secretaría Nacional de Cultura publica lunes a viernes de 07:30 a 16:30 y sábados de 08:00 a 21:00. Consulta la agenda para feriados." : "Horario habitual publicado por el MOPC: 05:00–21:30.";
 const tickets = museum || slug === "parque-nu-guasu" ? "Entrada libre y gratuita." : "Acceso libre a los senderos de uso público.";
 const stay = luqueMuseum ? "Para empezar temprano en Ñu Guasu, busca alojamiento en Luque o cerca del aeropuerto. Si tu siguiente etapa es el casco histórico de Asunción, reserva allí y organiza el regreso desde el Paseo Central." : museum ? centreStay : northStay;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${locationQuery}`;
@@ -32,13 +32,18 @@ const sections = [
   {
     title: "Información básica",
     table: [
+      { label: "Nombre", value: place.name },
+      { label: "Tipo de visita", value: museum ? "Museo y patrimonio cultural" : "Parque y senderos públicos" },
+      { label: "Horario", value: hours },
+      { label: "Entrada", value: tickets },
+      ...(rating ? [{ label: "Calificación", value: rating.label }] : []),
       { label: "Administración", value: place.manager },
       { label: "Entrada y horario", value: place.admission },
       { label: "Dirección", value: place.address },
       { label: "Cómo llegar", value: place.transport },
     ],
   },
-  { title: "Horarios", intro: hours, paragraphs: [place.admission] },
+  { title: "Horarios", intro: hours, paragraphs: [place.admission], links: [{ label: "Información del recinto", href: place.source }] },
   { title: "Entradas y precios", intro: tickets },
   { title: "Transporte", intro: place.transport, links: [{ label: "Calcular el trayecto", href: directions }] },
   { title: luqueMuseum ? "Historia, arquitectura y experiencia" : "Historia, paisaje y experiencia", intro: background },
@@ -70,7 +75,7 @@ const faq = [
   { question: "¿Dónde se entra?", answer: place.address },
   { question: "¿Quién administra el lugar?", answer: place.manager },
   { question: "¿Cómo organizo la visita?", answer: place.route.join(" ") },
-  { question: "¿Dónde consulto el horario?", answer: place.admission },
+  { question: "¿Dónde consulto el horario?", answer: hours },
   { question: "¿Qué puedo fotografiar?", answer: place.camera },
   { question: "¿Cuánto cuesta el acceso?", answer: tickets },
   { question: "¿Dónde conviene alojarse para combinar la visita con otras paradas?", answer: stay },

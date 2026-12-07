@@ -7,12 +7,13 @@ const rating = visitorRating("jardin-botanico-y-zoologico");
 const name = "Jardín Botánico y Zoológico de Asunción";
 const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + ", Avenida Artigas, Paraguay");
 const heroImage = "/nearby/jardin-botanico.jpg";
-const hours = "El zoológico cierra los lunes. Consulta el horario y la tarifa de cada recinto en el portal municipal antes de salir.";
+const hours = "El zoológico cierra los lunes. La Casa Baja (Museo de Historia Natural e Indigenista) abre todos los días de 07:00 a 16:00 según la Municipalidad.";
 const approach = "Desde el Parque de la Salud, fija como destino el acceso del Jardín Botánico sobre la avenida Artigas. Si vas en ómnibus, busca una parada sobre esa avenida y revisa el tramo a pie hasta el portón.";
 const address = "Avenida General José Gervasio Artigas, Asunción";
 const directions = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(name + ", " + address);
-const tickets = "El zoológico tiene su propia tarifa de acceso. Consulta las tarifas municipales para el recinto que quieras visitar.";
+const tickets = "Ingreso peatonal al jardín y entrada a la Casa Baja gratuitos. Zoológico: G. 11.000 para adultos, G. 7.000 para menores y acceso gratuito para menores de 6 años, según la tarifa municipal publicada.";
 const municipal = "https://www.asuncion.gov.py/jbza/el-jardin-botanico-y-zoologico-de-asuncion-se-prepara-para-recibir-el-verano-con-gran-afluencia-de-visitantes-nacionales-y-extranjeros";
+const museumSource = "https://www.asuncion.gov.py/jbza/museo-de-historia-natural-e-indigenista-un-tesoro-de-ciencia-memoria-y-cultura-en-el-corazon-del-jardin-botanico";
 const sections = [
   {
     title: "Sobre el Jardín Botánico y Zoológico de Asunción",
@@ -26,13 +27,18 @@ const sections = [
     title: "Información básica",
     intro: "El predio reúne paseos arbolados, el zoológico y un museo instalado en una casa histórica. La Municipalidad de Asunción administra el conjunto.",
     table: [
+      { label: "Nombre", value: name },
+      { label: "Tipo de visita", value: "Jardín botánico, zoológico y museo" },
+      { label: "Administración", value: "Municipalidad de Asunción" },
+      ...(rating ? [{ label: "Calificación", value: rating.label }] : []),
       { label: "Acceso", value: "Avenida General José Gervasio Artigas, Asunción" },
-      { label: "Horario y entradas", value: hours },
+      { label: "Horario", value: hours },
+      { label: "Entradas", value: tickets },
       { label: "Transporte", value: approach },
     ],
   },
-  { title: "Horarios", intro: hours, links: [{ label: "Información del jardín y zoológico municipal", href: municipal }] },
-  { title: "Entradas y precios", intro: tickets },
+  { title: "Horarios", intro: hours, links: [{ label: "Información del jardín y zoológico municipal", href: municipal }, { label: "Horario municipal de la Casa Baja", href: museumSource }] },
+  { title: "Entradas y precios", intro: tickets, links: [{ label: "Tarifas publicadas por la Municipalidad", href: municipal }] },
   { title: "Transporte", intro: approach, links: [{ label: "Calcular el trayecto", href: directions }] },
   {
     title: "Historia y arquitectura de la Casa Baja",
@@ -46,18 +52,14 @@ const sections = [
       "Si el zoológico es el motivo principal de la visita, reserva tiempo para ese recinto y programa el paseo de martes a domingo.",
     ],
   },
-  {
-    title: "Antes de entrar y dónde tomar fotos",
-    paragraphs: [
-      "Encuadra el letrero y el portón desde el acceso peatonal para identificar el lugar en una foto. En la Casa Baja, retrocede lo suficiente para incluir la fachada completa.",
-      "Si viajas en familia, acuerda un punto de encuentro en el acceso y lleva agua para el tramo al aire libre.",
-    ],
-  },
+  { title: "Antes de entrar", intro: "Si viajas en familia, acuerda un punto de encuentro en el acceso y lleva agua para el tramo al aire libre. En el zoológico, conserva distancia de los recintos y no alimentes a los animales." },
+  { title: "Dónde tomar fotos", intro: "Encuadra el letrero y el portón desde el acceso peatonal para identificar el lugar en una foto. En la Casa Baja, retrocede lo suficiente para incluir la fachada completa." },
   { title: "Dónde alojarse", intro: northStay },
   { title: "Opiniones de visitantes", intro: rating?.label, links: [{ label: "Calificación y reseñas en Google Maps", href: mapsUrl }, ...(rating ? [rating.source] : [])] },
   { title: "Dirección y mapa", intro: address, links: [{ label: "Abrir ubicación", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
 ];
 const faq = [
+  { question: "¿Puedo visitar la Casa Baja un lunes?", answer: "Sí. La Municipalidad publica horario diario de 07:00 a 16:00 para el museo. El cierre del lunes corresponde al zoológico." },
   { question: "¿Quién administra el Jardín Botánico?", answer: "La Municipalidad de Asunción administra el Jardín Botánico y Zoológico." },
   { question: "¿Por dónde se llega?", answer: approach },
   { question: "¿Abre el zoológico el lunes?", answer: "El zoológico cierra los lunes por manejo interno de los animales." },

@@ -1,4 +1,6 @@
 const ratings: Partial<Record<string, { score: string; count: string; source: string }>> = {
+  "museo-mitologico-ramon-elias": { score: "4.6", count: "469", source: "https://wanderlog.com/place/details/317419" },
+  "catedral-de-san-lorenzo": { score: "4.6", count: "3,826", source: "https://wanderlog.com/place/details/317417/cathedral-of-san-lorenzo-city" },
   "museo-conmebol": { score: "4.7", count: "1,263", source: "https://wanderlog.com/place/details/317412" },
   "plaza-uruguaya": { score: "4.2", count: "8,298", source: "https://wanderlog.com/place/details/264408/plaza-uruguaya" },
   "parque-carlos-antonio-lopez": { score: "4.2", count: "3,838", source: "https://wanderlog.com/place/details/264426/parque-carlos-antonio-lopez" },

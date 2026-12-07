@@ -1296,7 +1296,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
           intro: "Parque de la Salud ha'e opa'ỹmi ka'aguy; ha'e Bosque Atlántico remanente Asunción-pe.",
           blocks: [
             {
-              heading: "Yvyra ha species",
+              heading: "Yvyra opaichagua",
               text: "Oguereko yvyra Tajy (Lapacho), Paraguay terere; ara pyahu oporãve.",
             },
             {
@@ -1304,7 +1304,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
               text: "Jardín Botánico reheve ojapo ruta guyra ha mymba; Asunción ka'aguy kuáña.",
             },
             {
-              heading: "Native ha ambue",
+              heading: "Yvyra ñane retãygua ha ambue",
               text: "Vivero oñeñoty yvyra ha pohã; etiqueta botánica oñe'ẽ.",
             },
           ],
@@ -1325,7 +1325,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
             },
             {
               heading: "Péa'ỹ carro",
-              text: "Mburuvicha rape; bicycle ndaipóri. Enfermería omuestra presión, glucosa ha pohó.",
+              text: "Mburuvicha rape; ndaikatúi reike bisikléta reheve. Enfermería omuestra presión, glucosa ha pohó.",
             },
           ],
         },
@@ -1337,7 +1337,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
           blocks: [
             {
               heading: "Haku oĩ",
-              text: "Yvyra tuicha opyso haku; ciudad amidst oĩ 'isla fría'.",
+              text: "Yvyra tuicha opyso haku; táva mbytépe yvyrakuéra ombo-avevo pe haku.",
             },
             {
               heading: "Yvy ha y",
@@ -1372,28 +1372,28 @@ export const contentByLocale: Record<Locale, PageContent> = {
       ],
     },
     links: {
-      title: "Enlace oficial",
-      intro: "Ko'ã enlace oipytyvõ marandu.",
+      title: "Joajuha marandu rehegua",
+      intro: "Ko’ã joajuha rupive ikatu rejuhu hetave marandu.",
       items: [
         {
           title: "IPS — Instituto de Previsión Social",
           href: "https://www.ips.gov.py/",
-          description: "Parque pytyvõha official.",
+          description: "IPS oñangareko Parque de la Salud rehe.",
         },
         {
           title: "SENATUR — Turismo",
           href: "https://senatur.gov.py/",
-          description: "Paraguái turismo official.",
+          description: "Marandu Paraguái rehegua umi ohóvape g̃uarã.",
         },
         {
           title: "Asunción táva",
           href: "https://www.asuncion.gov.py/",
-          description: "Asunción gobierno.",
+          description: "Paraguaýpe táva ruvichakuéra marandu.",
         },
         {
           title: "Visit Paraguay",
           href: "https://visitparaguay.travel/",
-          description: "Turismo official.",
+          description: "Tenda ikatuhápe reho reikuaa hag̃ua Paraguái.",
         },
         {
           title: "MADES — Ambiente",

@@ -31,7 +31,13 @@ export const regionalGuides = [
       "question": "¿Qué parte vale la pena ver en una visita corta?",
       "answer": "El cartel, el alero y el andén se pueden leer juntos desde el exterior en un solo recorrido."
     },
-    "galleryCaption": "Vista de día del andén y el cartel de Luque"
+    "galleryCaption": "Vista de día del andén y el cartel de Luque",
+    "type": "Estación ferroviaria histórica",
+    "beforeVisit": "Mantente en el paseo y las calles abiertas al público. Haz la foto del andén desde el borde público y evita usar la vía como atajo.",
+    "practicalFaq": {
+      "question": "¿Se puede visitar sin entrar al edificio?",
+      "answer": "Sí. El cartel, la fachada y la relación entre andén y alero permiten hacer la parada exterior desde el espacio público."
+    }
   },
   {
     "slug": "asociacion-de-joyeros-luquenos",
@@ -65,7 +71,13 @@ export const regionalGuides = [
       "question": "¿Cómo combino esta visita con el taller Itaju?",
       "answer": "Reserva cada visita por separado. La asociación está en la sede del IPA; Itaju funciona dentro del Mercado Municipal N.º 2."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Taller y muestra de filigrana",
+    "beforeVisit": "Confirma el turno antes de desplazarte. Durante el trabajo deja libre el banco y pregunta antes de tocar metales o herramientas.",
+    "practicalFaq": {
+      "question": "¿Qué debo indicar al pedir una demostración?",
+      "answer": "Di cuántas personas van y si quieren ver cómo se prepara el hilo o cómo se monta el motivo terminado."
+    }
   },
   {
     "slug": "itaju-escuela-de-joyeria",
@@ -99,7 +111,13 @@ export const regionalGuides = [
       "question": "¿Dónde espero si el taller todavía está ocupado?",
       "answer": "Pregunta en el puesto a qué hora te pueden recibir y deja libre el pasillo del mercado hasta entonces."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Escuela de joyería en un mercado",
+    "beforeVisit": "La demostración depende del turno del taller. Deja libre el corredor y espera en el punto que indique el equipo docente.",
+    "practicalFaq": {
+      "question": "¿Qué referencia doy al conductor?",
+      "answer": "Pide el Mercado Municipal N.º 2 de Luque. Una vez dentro, pregunta por el taller Itaju."
+    }
   },
   {
     "slug": "centro-cultural-del-lago",
@@ -133,7 +151,13 @@ export const regionalGuides = [
       "question": "¿Puedo seguir a pie hacia la orilla después de la galería?",
       "answer": "Sí. Sal a Fulgencio Yegros y orienta la continuación hacia el ingreso de la costanera por Hermanas Dominicas."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Galería de cerámica y microcine",
+    "beforeVisit": "Confirma la programación del microcine por separado. En la galería conserva espacio entre las piezas y las zonas de paso.",
+    "practicalFaq": {
+      "question": "¿Qué hago si solo tengo tiempo para una sala?",
+      "answer": "Escoge dos piezas de la exposición y fíjate en un detalle comparable, como el esmalte o el grosor de los bordes."
+    }
   },
   {
     "slug": "monumento-natural-cerros-koi-y-chorori",
@@ -167,7 +191,13 @@ export const regionalGuides = [
       "question": "¿Hace falta llegar a una cumbre para ver la arenisca?",
       "answer": "Organiza el paseo por los senderos autorizados y busca las vistas de los afloramientos desde el recorrido."
     },
-    "galleryCaption": "Afloramiento de arenisca entre la vegetación del monumento natural"
+    "galleryCaption": "Afloramiento de arenisca entre la vegetación del monumento natural",
+    "type": "Área protegida y senderismo",
+    "beforeVisit": "Lleva agua y calzado que agarre bien. Respeta los cierres, mantente en el sendero y conserva intacta la roca.",
+    "practicalFaq": {
+      "question": "¿Qué hago si el sendero está húmedo?",
+      "answer": "Limita el paseo a los tramos firmes que sigan habilitados y regresa por la señalización del acceso."
+    }
   },
   {
     "slug": "iglesia-virgen-de-la-candelaria",
@@ -201,7 +231,13 @@ export const regionalGuides = [
       "question": "¿Cómo combino el templo y el lago?",
       "answer": "Visita primero la iglesia de la loma y baja después al casco urbano; la costanera tiene su propio acceso al final de Hermanas Dominicas."
     },
-    "galleryCaption": "Torre de la iglesia de la Candelaria vista desde el atrio"
+    "galleryCaption": "Torre de la iglesia de la Candelaria vista desde el atrio",
+    "type": "Iglesia patrimonial y atrio",
+    "beforeVisit": "La subida al atrio forma parte del paseo. Durante celebraciones, deja libres la puerta y el recorrido de la procesión.",
+    "practicalFaq": {
+      "question": "¿En qué orden visito la iglesia, el centro y la costanera?",
+      "answer": "Empieza en la iglesia de la loma, baja hacia Fulgencio Yegros y deja para el final la orilla de Hermanas Dominicas."
+    }
   },
   {
     "slug": "noborigama",
@@ -235,7 +271,13 @@ export const regionalGuides = [
       "question": "¿El acceso coincide con el Centro Cultural del Lago?",
       "answer": "El horno está en la ruta Areguá–Patiño; la galería se visita por Fulgencio Yegros 855, en el casco urbano."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Taller cerámico y horno escalonado",
+    "beforeVisit": "Acuérdate de agendar y sigue el recorrido que marque la asociación. Si hay cocción, mantén la distancia que indiquen los artesanos.",
+    "practicalFaq": {
+      "question": "¿Dónde veo la cerámica si no coincide la cocción?",
+      "answer": "Pregunta qué piezas terminadas puedes ver en el taller. El Centro Cultural del Lago ofrece una parada adicional en el casco urbano."
+    }
   },
   {
     "slug": "costanera-de-aregua",
@@ -269,7 +311,13 @@ export const regionalGuides = [
       "question": "¿Dónde conviene pedir el vehículo de regreso?",
       "answer": "Marca el acceso de Hermanas Dominicas y vuelve allí por el mismo paseo, en lugar de pedir el vehículo desde mitad del sendero."
     },
-    "galleryCaption": "Pasarela y pabellón sobre el lago Ypacaraí"
+    "galleryCaption": "Pasarela y pabellón sobre el lago Ypacaraí",
+    "type": "Paseo público junto al lago",
+    "beforeVisit": "Para un paseo familiar, identifica el regreso por Hermanas Dominicas antes de alejarte del portón. Respeta la señalización junto al agua.",
+    "practicalFaq": {
+      "question": "¿Qué hago si solo quiero una foto sin recorrer todo el paseo?",
+      "answer": "Entra por Hermanas Dominicas y busca una vista abierta desde el primer tramo público de la ribera."
+    }
   },
   {
     "slug": "iglesia-de-la-santisima-trinidad",
@@ -303,7 +351,13 @@ export const regionalGuides = [
       "question": "¿Puedo ver los arcos aunque el templo esté cerrado?",
       "answer": "Puedes observar la galería y la fachada desde el recorrido público; organiza la visita interior por separado."
     },
-    "galleryCaption": "Fachada y arcos laterales del templo de Trinidad"
+    "galleryCaption": "Fachada y arcos laterales del templo de Trinidad",
+    "type": "Templo histórico y parroquia",
+    "beforeVisit": "Deja libre el atrio durante los oficios. Haz primero la vuelta exterior por las aceras y consulta el acceso interior después del culto.",
+    "practicalFaq": {
+      "question": "¿Desde dónde empiezo a ver el conjunto?",
+      "answer": "En el cruce de Santísimo Sacramento y avenida Santísima Trinidad se distingue el frente; después puedes seguir el lateral público."
+    }
   },
   {
     "slug": "museo-mitologico-ramon-elias",
@@ -337,7 +391,13 @@ export const regionalGuides = [
       "question": "¿Qué sala conviene ver primero si tengo poco tiempo?",
       "answer": "Empieza por la sala de mitología; continúa a las colecciones religiosas e históricas según el tiempo que te quede."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Museo de mitología e historia",
+    "beforeVisit": "Acuerda la llegada con el museo y planifica el descenso junto a su acceso. En la PY02, usa solo pasos habilitados para cruzar.",
+    "practicalFaq": {
+      "question": "¿Qué referencia distingue el ingreso desde la ruta?",
+      "answer": "Busca el rótulo del Museo Mitológico Ramón Elías en el km 19 de la PY02, en Capiatá."
+    }
   },
   {
     "slug": "catedral-de-san-lorenzo",
@@ -371,7 +431,13 @@ export const regionalGuides = [
       "question": "¿Por dónde veo el lateral sin pasar por el interior?",
       "answer": "Rodea el templo por el espacio público de la plaza y la zona peatonal; desde allí se aprecia el costado de la nave."
     },
-    "galleryCaption": "Lateral de la catedral desde el jardín de la plaza"
+    "galleryCaption": "Lateral de la catedral desde el jardín de la plaza",
+    "type": "Catedral neogótica",
+    "beforeVisit": "Cuando haya misa, deja libre la escalinata. La plaza y el tramo peatonal permiten observar la fachada y el lateral sin interrumpir el acceso.",
+    "practicalFaq": {
+      "question": "¿Dónde me deja un taxi si la última calle es peatonal?",
+      "answer": "Acuerda el descenso en una calle abierta junto a la plaza de la catedral y completa el último tramo a pie."
+    }
   },
   {
     "slug": "iglesia-virgen-del-rosario-itaugua",
@@ -405,7 +471,13 @@ export const regionalGuides = [
       "question": "¿Cómo encuentro el punto correcto si el mapa muestra varios templos del Rosario?",
       "answer": "Busca la iglesia en el centro de Itauguá, frente a su plazoleta. El templo de Luque queda en otro municipio."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Templo parroquial y plazoleta",
+    "beforeVisit": "Primero recorre la plazoleta y el exterior. Durante una celebración, deja despejados el atrio y las escaleras.",
+    "practicalFaq": {
+      "question": "¿Qué punto guardo para el regreso?",
+      "answer": "Guarda el borde de la plazoleta del centro de Itauguá como punto de encuentro, fuera del acceso al templo."
+    }
   },
   {
     "slug": "espacio-cultural-staudt",
@@ -439,7 +511,13 @@ export const regionalGuides = [
       "question": "¿Dónde entro si la actividad figura en la agenda de Cultura?",
       "answer": "Busca Iturbe 333, esquina Mariscal Estigarribia, y pregunta en el hall por el espacio asignado."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Centro cultural en edificio patrimonial",
+    "beforeVisit": "Llega con margen si hay una actividad programada y pregunta por la sala en el hall. No bloquees la entrada de Iturbe al hacer fotos.",
+    "practicalFaq": {
+      "question": "¿Es posible mirar el exterior sin asistir a una actividad?",
+      "answer": "Sí. Desde la intersección de Iturbe con Mariscal Estigarribia se leen las dos fachadas."
+    }
   },
   {
     "slug": "centro-paraguayo-japones",
@@ -473,7 +551,13 @@ export const regionalGuides = [
       "question": "¿Una exposición y una función usan el mismo horario?",
       "answer": "Cada actividad tiene su propio turno. Revisa cuál quieres visitar antes de fijar la hora de llegada."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Centro cultural y educativo",
+    "beforeVisit": "Guarda el nombre de tu función o muestra al llegar. Los espacios educativos se recorren según la programación y las indicaciones del centro.",
+    "practicalFaq": {
+      "question": "¿Dónde me recogen al terminar una función?",
+      "answer": "Acuerda un punto visible en Domingo Portillo y tenlo identificado antes de entrar."
+    }
   },
   {
     "slug": "museo-de-sillas",
@@ -507,7 +591,13 @@ export const regionalGuides = [
       "question": "¿Qué dirección uso para distinguir el MUSA del Jardín Botánico?",
       "answer": "Usa Avenida Artigas 4289, cerca de Juana Pabla Carrillo; el museo tiene entrada propia."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Museo de mobiliario y diseño",
+    "beforeVisit": "Deja paso entre las piezas y pide permiso antes de hacer un detalle de la colección. Haz la visita al museo antes del paseo al Jardín Botánico si vas por la mañana.",
+    "practicalFaq": {
+      "question": "¿Qué piezas comparo en una visita breve?",
+      "answer": "Empieza por dos sillas de materiales distintos y fíjate en el respaldo, los apoyos y el modo en que se unen las patas."
+    }
   },
   {
     "slug": "museo-militar-del-ministerio-de-defensa",
@@ -541,7 +631,13 @@ export const regionalGuides = [
       "question": "¿Dónde se confirma el ingreso al recinto?",
       "answer": "Contacta con el instituto y, al llegar a la avenida Mariscal López, pregunta por el acceso de visitantes del museo."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Museo de historia militar",
+    "beforeVisit": "Consulta por el ingreso del público al ministerio. Respeta los sectores señalizados y pregunta por las reglas de fotografía antes de sacar la cámara.",
+    "practicalFaq": {
+      "question": "¿Qué parte puedo preparar antes de llegar?",
+      "answer": "Elige un período histórico que quieras seguir y pregunta qué sala reúne documentos y objetos de esa época."
+    }
   },
   {
     "slug": "casa-bicentenario-de-la-musica-agustin-pio-barrios",
@@ -575,7 +671,13 @@ export const regionalGuides = [
       "question": "¿La Casa Bicentenario está en el edificio del antiguo Cabildo?",
       "answer": "Pertenece a su red cultural, pero tiene su propia entrada en Cerro Corá 848."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Casa cultural dedicada al patrimonio musical",
+    "beforeVisit": "Si quieres asistir a una función, consulta primero la agenda de esa actividad. Para una visita exterior, usa la acera pública de Cerro Corá.",
+    "practicalFaq": {
+      "question": "¿Cómo sigo hacia otro recinto del Cabildo?",
+      "answer": "Consulta el horario de la siguiente sede antes de salir. La red ocupa distintos edificios del centro."
+    }
   },
   {
     "slug": "centro-de-experiencias-turisticas-de-san-bernardino-casona-buttner",
@@ -609,7 +711,13 @@ export const regionalGuides = [
       "question": "¿Conviene ir primero aquí o al mirador?",
       "answer": "Empieza por la casona si quieres orientación o conocer actividades del día; el mirador se visita después por su acceso en avenida Luis F. Vache."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Casona histórica y centro de información turística",
+    "beforeVisit": "Entra a pie por la peatonal. Antes de salir, identifica el tramo de regreso si vas hacia el mirador o la orilla.",
+    "practicalFaq": {
+      "question": "¿Qué información debo pedir para un paseo de medio día?",
+      "answer": "Pide el plano del centro y consulta por la escalera de Bella Vista y un tramo llano de la peatonal."
+    }
   },
   {
     "slug": "escalinata-y-mirador-bella-vista",
@@ -643,7 +751,13 @@ export const regionalGuides = [
       "question": "¿Puedo contar con un paseo llano hasta arriba?",
       "answer": "El acceso de esta guía incluye varios tramos de escalera; para una parada llana, elige la peatonal del centro."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Mirador con acceso por escalinata",
+    "beforeVisit": "Usa el pasamanos donde esté disponible. Deja libres los descansos y evita subir si los peldaños mojados no ofrecen buen apoyo.",
+    "practicalFaq": {
+      "question": "¿Qué vista puedo hacer sin completar la subida?",
+      "answer": "Desde la parte baja puedes encuadrar los primeros peldaños y el entorno, y seguir por el centro sin subir a la plataforma."
+    }
   },
   {
     "slug": "la-fuente-de-la-inspiracion",
@@ -677,7 +791,13 @@ export const regionalGuides = [
       "question": "¿Se trata del mismo punto que el Mirador Bella Vista?",
       "answer": "La fuente está en el Paseo Demetrio Ortiz. Para ir a Bella Vista, continúa hasta el acceso de avenida Luis F. Vache."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Escultura conmemorativa en un paseo público",
+    "beforeVisit": "Mantén libre el paso entre las dos figuras. Para prolongar el paseo, toma Teniente Weiler como referencia al salir.",
+    "practicalFaq": {
+      "question": "¿Conviene combinar la fuente con otro lugar cercano?",
+      "answer": "Sí. Puedes continuar por el centro hacia la Casona Büttner o reservar la subida a Bella Vista como parada independiente."
+    }
   },
   {
     "slug": "muci-museo-de-ciencias",
@@ -711,7 +831,13 @@ export const regionalGuides = [
       "question": "¿Qué hago si solo tengo tiempo para una actividad?",
       "answer": "Elige TatakuaLab si buscas experimentos y San Cosmos si prefieres una proyección; compra el turno correspondiente."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Laboratorio interactivo y planetario",
+    "beforeVisit": "Lleva a mano la confirmación del turno. Si ves una proyección, llega antes de que se cierre el acceso al domo y guarda el teléfono durante la función.",
+    "practicalFaq": {
+      "question": "¿Qué hago si tengo un turno en cada espacio?",
+      "answer": "Averigua la duración de ambos antes de comprar y deja margen para moverte dentro de Textilia."
+    }
   },
   {
     "slug": "museo-de-economia-paraguay",
@@ -745,7 +871,13 @@ export const regionalGuides = [
       "question": "¿Cuál es la entrada para la exposición dentro del Palacio Alegre?",
       "answer": "Indica Palma 364 en el mapa y pregunta en el acceso del palacio por el recorrido del Museo de Economía."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Museo de historia económica",
+    "beforeVisit": "En el Palacio Alegre, dirígete al acceso indicado para visitantes. Consulta las reglas de fotografía si quieres retratar documentos originales.",
+    "practicalFaq": {
+      "question": "¿Puedo planearlo como una parada de la calle Palma?",
+      "answer": "Sí. Organiza primero la apertura del museo y utiliza el resto del día para el paseo exterior por Palma."
+    }
   },
   {
     "slug": "museo-de-la-justicia",
@@ -779,7 +911,13 @@ export const regionalGuides = [
       "question": "¿La exposición y el acceso a expedientes se consultan igual?",
       "answer": "Puedes recorrer la exposición durante su horario. Para un documento específico, coordina la consulta con el centro de documentación."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Museo judicial y archivo de derechos humanos",
+    "beforeVisit": "Deja margen para el acceso al Palacio de Justicia. Si tu visita es documental, coordínala con el personal del archivo.",
+    "practicalFaq": {
+      "question": "¿Con qué referencia identifico el museo al entrar?",
+      "answer": "Está en la planta baja del Palacio de Justicia de Asunción, por Mariano Roque Alonso y Testanova."
+    }
   },
   {
     "slug": "museo-judio-del-paraguay",
@@ -813,7 +951,13 @@ export const regionalGuides = [
       "question": "¿Puedo enlazar esta visita con el Museo Nacional de Bellas Artes?",
       "answer": "Sí. Primero confirma la cita del Museo Judío y después ajusta la parada en Bellas Artes, también sobre Eligio Ayala."
     },
-    "galleryCaption": null
+    "galleryCaption": null,
+    "type": "Museo de historia y memoria comunitaria",
+    "beforeVisit": "Coordina el turno y llega a Eligio Ayala 1546 a la hora acordada. Consulta antes de fotografiar documentos y objetos litúrgicos.",
+    "practicalFaq": {
+      "question": "¿Qué debo indicar al pedir cita para un grupo?",
+      "answer": "Indica el número de visitantes, el día y si buscan una visita introductoria o un recorrido centrado en una sección."
+    }
   }
 ];
 
