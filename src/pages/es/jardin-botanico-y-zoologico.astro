@@ -1,7 +1,9 @@
 ---
 import { northStay } from "../../data/visit-planning";
+import { visitorRating } from "../../data/visitor-ratings";
 import SubpageLayout from "../../layouts/SubpageLayout.astro";
 
+const rating = visitorRating("jardin-botanico-y-zoologico");
 const name = "Jardín Botánico y Zoológico de Asunción";
 const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + ", Avenida Artigas, Paraguay");
 const heroImage = "/nearby/jardin-botanico.jpg";
@@ -52,7 +54,7 @@ const sections = [
     ],
   },
   { title: "Dónde alojarse", intro: northStay },
-  { title: "Opiniones de visitantes", links: [{ label: "Calificación y reseñas en Google Maps", href: mapsUrl }] },
+  { title: "Opiniones de visitantes", intro: rating?.label, links: [{ label: "Calificación y reseñas en Google Maps", href: mapsUrl }, ...(rating ? [rating.source] : [])] },
   { title: "Dirección y mapa", intro: address, links: [{ label: "Abrir ubicación", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
 ];
 const faq = [
@@ -73,6 +75,7 @@ const faq = [
   heroTitle={name}
   heroSummary="Entra por la avenida Artigas para combinar un paseo arbolado con la Casa Baja y el zoológico municipal."
   heroHours="Zoológico: cerrado los lunes"
+  heroRating={rating?.label}
   {heroImage}
   {mapsUrl}
   {sections}

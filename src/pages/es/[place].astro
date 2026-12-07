@@ -3,6 +3,8 @@ import SubpageLayout from "../../layouts/SubpageLayout.astro";
 import { asuncionPlaces } from "../../data/asuncion-places";
 import { centreStay, northStay, visitPlanning } from "../../data/visit-planning";
 import { asuncionContext } from "../../data/asuncion-context";
+import { visitDetails } from "../../data/visit-details";
+import { visitorRating } from "../../data/visitor-ratings";
 import photoSources from "../../data/asuncion-photos.json";
 
 export function getStaticPaths() {
@@ -13,7 +15,13 @@ export function getStaticPaths() {
 }
 
 const { place } = Astro.props;
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name}, ${place.entrance}, Asunción, Paraguay`)}`;
+const accessQuery = encodeURIComponent(`${place.name}, ${place.entrance}, Asunción, Paraguay`);
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${accessQuery}`;
+const visit = visitDetails[place.slug];
+const rating = visitorRating(place.slug);
+const related = asuncionPlaces.find((item) =>
+  visit ? item.slug === visit.related : visitDetails[item.slug]?.related === place.slug,
+);
 const photo = photoSources[place.slug];
 const municipalPhotos: Partial<Record<(typeof asuncionPlaces)[number]["slug"], string>> = {
   "barrio-chacarita": "Otra vista del barrio Chacarita",
@@ -33,7 +41,7 @@ const managers: Partial<Record<(typeof asuncionPlaces)[number]["slug"], string>>
   "mercado-de-abasto": "Municipalidad de Asunción",
   "cementerio-recoleta": "Municipalidad de Asunción",
 };
-const manager = managers[place.slug];
+const manager = visit?.manager ?? managers[place.slug];
 const [management, background] = asuncionContext[place.slug];
 const gallery = [{ src: heroImage, alt: place.name, caption: photo.credit }];
 if (extraPhoto) {
@@ -46,30 +54,30 @@ if (extraPhoto) {
 const plan = visitPlanning[place.slug];
 const north = ["museo-del-barro", "cine-canisa", "puente-heroes-del-chaco"].includes(place.slug);
 const stay = north ? northStay : centreStay;
-const accessQuery = encodeURIComponent(`${place.name}, ${place.entrance}, Asunción, Paraguay`);
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${accessQuery}`;
-const transport = north
+const transport = visit?.transport ?? (north
   ? `Desde el Parque de la Salud, pide el traslado hasta ${place.entrance}. Para el regreso, guarda ese punto de recogida.`
-  : `Si combinas varias paradas en Asunción, llega primero a ${place.entrance}. Revisa la ruta a pie antes de enlazar con el siguiente destino.`;
+  : `Si combinas varias paradas en Asunción, llega primero a ${place.entrance}. Revisa la ruta a pie antes de enlazar con el siguiente destino.`);
 const sections = [
-  { title: `Sobre ${place.name}`, intro: management },
+  { title: `Sobre ${place.name}`, intro: management, links: visit ? [{ label: "Información de la administración", href: visit.source }] : undefined },
   { title: "Explora el lugar", intro: `Añade ${place.name} a tu itinerario por Asunción, con llegada por ${place.entrance}.` },
   { title: "Consejos para la visita", intro: plan.tip },
   { title: "Qué distingue este lugar", intro: place.detail },
   { title: "Información básica", table: [
     { label: "Destino", value: place.name },
     { label: "Acceso o punto de partida", value: `${place.entrance}, Asunción` },
-    ...(manager ? [{ label: "Administración", value: manager }] : []),
+    { label: "Administración y gestión", value: manager ?? management },
+    { label: "Cómo llegar", value: transport },
   ] },
-  { title: "Horarios", intro: plan.hours, paragraphs: [place.visit], links: "source" in plan ? [{ label: "Horario publicado por el museo", href: plan.source }] : undefined },
+  { title: "Horarios", intro: plan.hours, paragraphs: [place.visit], links: "source" in plan ? [{ label: "Horario publicado por el museo", href: plan.source }] : visit ? [{ label: "Información de visita", href: visit.source }] : undefined },
   { title: "Entradas y precios", intro: plan.tickets },
   { title: "Transporte", intro: transport, links: [{ label: "Calcular el trayecto", href: directions }] },
   { title: "Historia, arquitectura y experiencia", intro: place.detail, paragraphs: [background] },
-  { title: "Recorrido recomendado", steps: [`Empieza en ${place.entrance}.`, place.route] },
+  { title: "Recorrido recomendado", steps: [`Empieza en ${place.entrance}.`, place.route, ...(related ? [`Continúa hacia ${related.name} si quieres añadir otra parada.`] : [])], links: related ? [{ label: `Guía de ${related.name}`, href: `/es/${related.slug}/` }] : undefined },
   { title: "Antes de entrar", intro: place.visit },
   { title: "Dónde tomar fotos", intro: place.photo },
   { title: "Dónde alojarse", intro: stay },
-  { title: "Opiniones de visitantes", links: [{ label: `Calificación y reseñas de ${place.name}`, href: mapsUrl }] },
+  { title: "Opiniones de visitantes", intro: rating?.label, links: [{ label: `Calificación y reseñas de ${place.name}`, href: mapsUrl }, ...(rating ? [rating.source] : [])] },
   { title: "Dirección y mapa", intro: `${place.entrance}, Asunción, Paraguay`, links: [{ label: "Abrir ubicación", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
 ];
 const faq = [
@@ -92,6 +100,7 @@ const faq = [
   heroTitle={place.name}
   heroSummary={place.detail}
   heroHours={plan.hours}
+  heroRating={rating?.label}
   {heroImage}
   {mapsUrl}
   {sections}

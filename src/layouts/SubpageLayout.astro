@@ -19,6 +19,7 @@ interface Props {
   eyebrow: string;
   heroImage?: string;
   heroHours?: string;
+  heroRating?: string;
   mapsUrl?: string;
   galleryIntro?: string;
   heroTitle: string;
@@ -38,6 +39,7 @@ const {
   heroSummary,
   heroImage = siteMeta.heroImage,
   heroHours,
+  heroRating,
   mapsUrl = siteMeta.mapsUrl,
   galleryIntro = "Imágenes de referencia del Parque de la Salud en Asunción antes de la visita.",
   sections,
@@ -146,7 +148,7 @@ const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20
           {heroHours && (
             <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white">
               <span>{heroHours}</span>
-              <a href={mapsUrl} class="underline">Calificación y reseñas en Google Maps</a>
+              <a href={mapsUrl} class="underline">{heroRating ?? "Calificación y reseñas en Google Maps"}</a>
             </div>
           )}
           <div class="mt-8 flex flex-wrap gap-3">

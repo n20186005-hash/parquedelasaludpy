@@ -106,5 +106,21 @@
   "puerto-de-asuncion": {
     "page": "https://www.asuncion.gov.py/turismo-en-asuncion",
     "credit": "Municipalidad de Asunción · COFILMA"
+  },
+  "plaza-uruguaya": {
+    "page": "https://commons.wikimedia.org/wiki/File:Plaza_Uruguaya_-_Asunci%C3%B3n.jpg",
+    "credit": "Mx. Granger · Wikimedia Commons · versión WebP"
+  },
+  "plaza-italia": {
+    "page": "https://www.asuncion.gov.py/intendencia/plaza-italia-fue-mejorada-para-celebrar-la-semana-de-la-lengua-italiana-en-el-mundo",
+    "credit": "Municipalidad de Asunción"
+  },
+  "parque-carlos-antonio-lopez": {
+    "page": "https://commons.wikimedia.org/wiki/File:Parque_Carlos_Antonio_Lopez.jpg",
+    "credit": "Alejandrovelazquez3 · Wikimedia Commons · CC BY-SA 4.0 · versión WebP"
+  },
+  "centro-cultural-juan-de-salazar": {
+    "page": "https://www.aecid.es/w/centro-cultural-de-espana-en-asuncion-paraguay",
+    "credit": "AECID"
   }
 }

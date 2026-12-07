@@ -1,10 +1,12 @@
 ---
 import SubpageLayout from "../layouts/SubpageLayout.astro";
 import { centreStay, northStay } from "../data/visit-planning";
+import { visitorRating } from "../data/visitor-ratings";
 import { nearby } from "../data/nearby";
 
 const { slug } = Astro.props as { slug: keyof typeof nearby };
 const place = nearby[slug];
+const rating = visitorRating(slug);
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.destination)}`;
 const heroImage = `/nearby/${slug}.webp`;
 const background = {
@@ -43,7 +45,7 @@ const sections = [
   { title: "Antes de entrar", intro: museum ? "Reserva tiempo para leer las fichas de las salas y sigue el circuito indicado por el museo." : "Mantente en los recorridos habilitados y deja libres los cruces entre senderos." },
   { title: "Dónde tomar fotos", intro: place.camera },
   { title: "Dónde alojarse", intro: stay },
-  { title: "Opiniones de visitantes", links: [{ label: "Calificación y reseñas en Google Maps", href: mapsUrl }] },
+  { title: "Opiniones de visitantes", intro: rating?.label, links: [{ label: "Calificación y reseñas en Google Maps", href: mapsUrl }, ...(rating ? [rating.source] : [])] },
   { title: "Dirección y mapa", intro: place.address, links: [{ label: "Abrir ubicación", href: mapsUrl }, { label: "Cómo llegar", href: directions }] },
 ];
 const faq = [
@@ -64,6 +66,7 @@ const faq = [
   heroTitle={place.name}
   heroSummary={place.summary}
   heroHours={hours}
+  heroRating={rating?.label}
   {heroImage}
   {mapsUrl}
   {sections}
