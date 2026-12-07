@@ -1,4 +1,5 @@
 const ratings: Partial<Record<string, { score: string; count: string; source: string }>> = {
+  "museo-conmebol": { score: "4.7", count: "1,263", source: "https://wanderlog.com/place/details/317412" },
   "plaza-uruguaya": { score: "4.2", count: "8,298", source: "https://wanderlog.com/place/details/264408/plaza-uruguaya" },
   "parque-carlos-antonio-lopez": { score: "4.2", count: "3,838", source: "https://wanderlog.com/place/details/264426/parque-carlos-antonio-lopez" },
   "parque-nu-guasu": { score: "4.7", count: "10,581", source: "https://wanderlog.com/es/place/details/1715663/parque-%C3%B1u-guasu" },
